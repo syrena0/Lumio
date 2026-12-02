@@ -1,0 +1,53 @@
+/* motion-confetti.tsx üçün stillər (21st promptunda bu fayl yox idi, LUMIO üçün yazılıb) */
+.confetti-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confetti-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1px;
+  min-height: 1px;
+}
+
+/* Partlayış nöqtəsi: kökün mərkəzi */
+.confetti-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  perspective: 600px;
+  z-index: 60;
+}
+
+.confetti-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: #6d3fd1;
+  color: #fff;
+  padding: 0.7rem 1.4rem;
+  font-family: "Nunito", "Nunito Sans", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 0 0 rgb(109 63 209 / 0.25);
+  cursor: pointer;
+  border: 0;
+}
+
+.confetti-trigger:focus-visible {
+  outline: 3px solid #b995f4;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-burst { display: none; }
+}

@@ -1,0 +1,26 @@
+// 2-ci dərs videosu: "Guten Morgen, Kinder!" — səhər, otaq, ailə və səhər yeməyi.
+// Mia Azərbaycan dilində, Leo alman dilində danışır. start/end: cümlənin videoda göründüyü an (saniyə).
+export const lesson2Lines = [
+  { id: "01", speaker: "mia", lang: "az", text: "Sabahınız xeyir, uşaqlar!", tr: "Guten Morgen, Kinder!", start: 25.0, end: 30.0 },
+  { id: "02", speaker: "leo", lang: "de", text: "Guten Morgen, Kinder!", tr: "Sabahınız xeyir, uşaqlar!", start: 33.0, end: 38.0 },
+  { id: "03", speaker: "mia", lang: "az", text: "Bu mənim otağımdır!", tr: "Das ist mein Zimmer!", start: 38.0, end: 40.0 },
+  { id: "04", speaker: "leo", lang: "de", text: "Das ist mein Zimmer!", tr: "Bu mənim otağımdır!", start: 40.0, end: 42.0 },
+  { id: "05", speaker: "mia", lang: "az", text: "Bu mənim çarpayımdır!", tr: "Das ist mein Bett!", start: 42.0, end: 44.0 },
+  { id: "06", speaker: "leo", lang: "de", text: "Das ist mein Bett!", tr: "Bu mənim çarpayımdır!", start: 44.0, end: 46.0 },
+  { id: "07", speaker: "mia", lang: "az", text: "Mən çarpayımı yığıram!", tr: "Ich mache mein Bett!", start: 46.0, end: 50.0 },
+  { id: "08", speaker: "leo", lang: "de", text: "Ich mache mein Bett!", tr: "Mən çarpayımı yığıram!", start: 50.0, end: 53.0 },
+  { id: "09", speaker: "mia", lang: "az", text: "Bu mənim anamdır!", tr: "Das ist meine Mama!", start: 53.0, end: 56.0 },
+  { id: "10", speaker: "leo", lang: "de", text: "Das ist meine Mama!", tr: "Bu mənim anamdır!", start: 56.0, end: 59.0 },
+  { id: "11", speaker: "mia", lang: "az", text: "Mən acmışam!", tr: "Ich habe Hunger!", start: 59.0, end: 62.0 },
+  { id: "12", speaker: "leo", lang: "de", text: "Ich habe Hunger!", tr: "Mən acmışam!", start: 62.0, end: 65.0 },
+  { id: "13", speaker: "mia", lang: "az", text: "Bu mənim atamdır!", tr: "Das ist mein Papa!", start: 65.0, end: 68.0 },
+  { id: "14", speaker: "leo", lang: "de", text: "Das ist mein Papa!", tr: "Bu mənim atamdır!", start: 68.0, end: 71.0 },
+  { id: "15", speaker: "mia", lang: "az", text: "Mən süd içirəm!", tr: "Ich trinke Milch!", start: 71.0, end: 74.0 },
+  { id: "16", speaker: "leo", lang: "de", text: "Ich trinke Milch!", tr: "Mən süd içirəm!", start: 74.0, end: 80.0 },
+  { id: "17", speaker: "mia", lang: "az", text: "Nuş olsun!", tr: "Guten Appetit!", start: 80.0, end: 83.0 },
+  { id: "18", speaker: "leo", lang: "de", text: "Guten Appetit!", tr: "Nuş olsun!", start: 83.0, end: 86.0 },
+  { id: "19", speaker: "mia", lang: "az", text: "Mən doydum!", tr: "Ich bin satt!", start: 86.0, end: 89.0 },
+  { id: "20", speaker: "leo", lang: "de", text: "Ich bin satt!", tr: "Mən doydum!", start: 89.0, end: 90.0 },
+  { id: "21", speaker: "mia", lang: "az", text: "Sağ olun, uşaqlar! Görüşənədək!", tr: "Tschüss, Kinder! Bis bald!", start: 90.0, end: 93.5 },
+  { id: "22", speaker: "leo", lang: "de", text: "Tschüss, Kinder! Bis bald!", tr: "Sağ olun, uşaqlar! Görüşənədək!", start: 93.5, end: 97.6 },
+];
