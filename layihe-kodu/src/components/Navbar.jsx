@@ -12,9 +12,8 @@ import { cn } from "@/lib/utils";
 const links = [
   { to: "/", label: "Ana ekran" },
   { to: "/dersler", label: "Dərslər" },
-  { to: "/sozler", label: "Sözlər" },
-  { to: "/elifba", label: "Əlifba" },
   { to: "/qrammatika", label: "Qrammatika" },
+  { to: "/elifba", label: "Əlifba" },
   { to: "/oyunlar", label: "Oyunlar" },
   { to: "/yaris", label: "Yarış" },
   { to: "/dostlar", label: "Dostlar" },

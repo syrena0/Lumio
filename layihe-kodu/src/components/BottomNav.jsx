@@ -1,4 +1,4 @@
-import { useStore, reviewWords, todayKey } from "@/lib/store";
+import { useStore, todayKey } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 const Icon = {
@@ -16,6 +16,13 @@ const Icon = {
       <rect x="6" y="3" width="13" height="16" rx="2.5" />
       <path d="M4 7v12a2 2 0 0 0 2 2h10" />
       <path d="M10 8h5M10 12h5" />
+    </>
+  ),
+  grammar: (
+    <>
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+      <path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" />
+      <path d="M9 8h7M9 12h5" />
     </>
   ),
   games: (
@@ -37,14 +44,13 @@ const Icon = {
 /* Telefon və planşet üçün alt menyu (böyük ekranda gizlidir) */
 export default function BottomNav({ path }) {
   const { user } = useStore();
-  const review = reviewWords(user.words).length;
   const goal = user.profile?.goal;
   const goalLeft = goal ? Math.max(0, goal.words - (user.days?.[todayKey()]?.learned?.length ?? 0)) : 0;
 
   const items = [
     { to: "/", label: "Ana ekran", icon: "home" },
     { to: "/dersler", label: "Dərslər", icon: "lessons" },
-    { to: "/sozler", label: "Sözlər", icon: "words", badge: review || null, badgeLabel: `${review} söz təkrar gözləyir` },
+    { to: "/qrammatika", label: "Qrammatika", icon: "grammar" },
     { to: "/oyunlar", label: "Oyunlar", icon: "games", match: ["/oyunlar", "/yaris"] },
     { to: "/kabinet", label: "Profil", icon: "profile", dot: goalLeft > 0, badgeLabel: "Bugünkü hədəf tamamlanmayıb", match: ["/kabinet", "/qarderob", "/avatar", "/fon", "/dostlar"] },
   ];
