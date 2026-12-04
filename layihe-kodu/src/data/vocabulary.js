@@ -35,22 +35,40 @@ export const vocabulary = [
   { de: "Ich bin satt.", az: "Mən doydum.", emoji: "😊", say: "ix bin zat", topic: "a1-morgen", ex: { de: "Danke, Mama! Ich bin satt.", az: "Sağ ol, ana! Mən doydum." } },
   { de: "Bis bald!", az: "Görüşənədək!", emoji: "👋", say: "bis BALT", topic: "a1-morgen", ex: { de: "Tschüss, Kinder! Bis bald!", az: "Sağ olun, uşaqlar! Görüşənədək!" } },
 
-  // A1.3 Rəqəmlər
+  // A1.3 Rəqəmlər və rənglər (3-cü dərs videosu: "Farben und Zahlen")
   { de: "eins", az: "bir", emoji: "1️⃣", say: "ayns", topic: "a1-3", ex: { de: "Eins, zwei, drei – los!", az: "Bir, iki, üç – başla!" } },
-  { de: "zwei", az: "iki", emoji: "2️⃣", say: "tsvay", topic: "a1-3", ex: { de: "Ich habe zwei Katzen.", az: "Mənim iki pişiyim var." } },
-  { de: "drei", az: "üç", emoji: "3️⃣", say: "dray", topic: "a1-3", ex: { de: "Drei Äpfel, bitte.", az: "Üç alma, zəhmət olmasa." } },
+  { de: "zwei", az: "iki", emoji: "2️⃣", say: "tsvay", topic: "a1-3", ex: { de: "Zwei gelbe Bananen!", az: "İki sarı banan!" } },
+  { de: "drei", az: "üç", emoji: "3️⃣", say: "dray", topic: "a1-3", ex: { de: "Drei blaue Bälle!", az: "Üç mavi top!" } },
+  { de: "vier", az: "dörd", emoji: "4️⃣", say: "fir", topic: "a1-3", ex: { de: "Vier grüne Blumen!", az: "Dörd yaşıl çiçək!" } },
+  { de: "fünf", az: "beş", emoji: "5️⃣", say: "fünf", topic: "a1-3", ex: { de: "Fünf orange Luftballons!", az: "Beş narıncı şar!" } },
+  { de: "sechs", az: "altı", emoji: "6️⃣", say: "zeks", topic: "a1-3", ex: { de: "Sechs rote Erdbeeren!", az: "Altı qırmızı çiyələk!" } },
+  { de: "sieben", az: "yeddi", emoji: "7️⃣", say: "Zİ-ben", topic: "a1-3", ex: { de: "Sieben gelbe Sterne!", az: "Yeddi sarı ulduz!" } },
+  { de: "acht", az: "səkkiz", emoji: "8️⃣", say: "axt", topic: "a1-3", ex: { de: "Acht blaue Schmetterlinge!", az: "Səkkiz mavi kəpənək!" } },
+  { de: "neun", az: "doqquz", emoji: "9️⃣", say: "noyn", topic: "a1-3", ex: { de: "Neun grüne Blätter!", az: "Doqquz yaşıl yarpaq!" } },
+  { de: "zehn", az: "on", emoji: "🔟", say: "tseyn", topic: "a1-3", ex: { de: "Zehn bunte Bonbons!", az: "On rəngarəng konfet!" } },
+  { de: "elf", az: "on bir", emoji: "1️⃣1️⃣", say: "elf", topic: "a1-3", ex: { de: "Elf rote Kirschen!", az: "On bir qırmızı gilas!" } },
+  { de: "zwölf", az: "on iki", emoji: "1️⃣2️⃣", say: "tsvölf", topic: "a1-3", ex: { de: "Zwölf bunte Blumen!", az: "On iki rəngarəng çiçək!" } },
+  { de: "dreizehn", az: "on üç", emoji: "1️⃣3️⃣", say: "DRAY-tseyn", topic: "a1-3", ex: { de: "Dreizehn Marienkäfer!", az: "On üç parabüzən!" } },
+  { de: "vierzehn", az: "on dörd", emoji: "1️⃣4️⃣", say: "FİR-tseyn", topic: "a1-3", ex: { de: "Vierzehn violette Weintrauben!", az: "On dörd bənövşəyi üzüm!" } },
+  { de: "fünfzehn", az: "on beş", emoji: "1️⃣5️⃣", say: "FÜNF-tseyn", topic: "a1-3", ex: { de: "Fünfzehn Muscheln!", az: "On beş balıqqulağı!" } },
+  { de: "sechzehn", az: "on altı", emoji: "1️⃣6️⃣", say: "ZEX-tseyn", topic: "a1-3", ex: { de: "Sechzehn Orangen!", az: "On altı portağal!" } },
+  { de: "siebzehn", az: "on yeddi", emoji: "1️⃣7️⃣", say: "ZİP-tseyn", topic: "a1-3", ex: { de: "Siebzehn Tulpen!", az: "On yeddi lalə!" } },
+  { de: "achtzehn", az: "on səkkiz", emoji: "1️⃣8️⃣", say: "AXT-tseyn", topic: "a1-3", ex: { de: "Achtzehn bunte Fische!", az: "On səkkiz rəngarəng balıq!" } },
+  { de: "neunzehn", az: "on doqquz", emoji: "1️⃣9️⃣", say: "NOYN-tseyn", topic: "a1-3", ex: { de: "Neunzehn rote Äpfel!", az: "On doqquz qırmızı alma!" } },
+  { de: "zwanzig", az: "iyirmi", emoji: "2️⃣0️⃣", say: "TSVAN-tsix", topic: "a1-3", ex: { de: "Zwanzig bunte Luftballons!", az: "İyirmi rəngarəng şar!" } },
+  { de: "rot", az: "qırmızı", emoji: "🔴", say: "rot", topic: "a1-3", ex: { de: "Der Apfel ist rot.", az: "Alma qırmızıdır." } },
+  { de: "blau", az: "mavi", emoji: "🔵", say: "blau", topic: "a1-3", ex: { de: "Der Himmel ist blau.", az: "Səma mavidir." } },
+  { de: "gelb", az: "sarı", emoji: "🟡", say: "qelp", topic: "a1-3", ex: { de: "Die Sonne ist gelb.", az: "Günəş sarıdır." } },
+  { de: "grün", az: "yaşıl", emoji: "🟢", say: "qrün", topic: "a1-3", ex: { de: "Das Gras ist grün.", az: "Ot yaşıldır." } },
+  { de: "orange", az: "narıncı", emoji: "🟠", say: "o-RANJ", topic: "a1-3", ex: { de: "Fünf orange Luftballons!", az: "Beş narıncı şar!" } },
+  { de: "violett", az: "bənövşəyi", emoji: "🟣", say: "vi-o-LET", topic: "a1-3", ex: { de: "Die Trauben sind violett.", az: "Üzümlər bənövşəyidir." } },
+  { de: "bunt", az: "rəngarəng", emoji: "🌈", say: "bunt", topic: "a1-3", ex: { de: "Zwanzig bunte Luftballons!", az: "İyirmi rəngarəng şar!" } },
 
-  // A1.4 Ailəm
+  // A1.5 Ailəm
   { de: "Mutter", article: "die", az: "ana", emoji: "👩", say: "MU-ter", topic: "a1-4", ex: { de: "Das ist meine Mutter.", az: "Bu mənim anamdır." } },
   { de: "Vater", article: "der", az: "ata", emoji: "👨", say: "FA-ter", topic: "a1-4", ex: { de: "Mein Vater ist groß.", az: "Mənim atam hündürdür." } },
   { de: "Bruder", article: "der", az: "qardaş", emoji: "👦", say: "BRU-der", topic: "a1-4", ex: { de: "Mein Bruder spielt Fußball.", az: "Qardaşım futbol oynayır." } },
   { de: "Schwester", article: "die", az: "bacı", emoji: "👧", say: "ŞVES-ter", topic: "a1-4", ex: { de: "Meine Schwester heißt Lara.", az: "Bacımın adı Laradır." } },
-
-  // A1.5 Rənglər
-  { de: "rot", az: "qırmızı", emoji: "🔴", say: "rot", topic: "a1-5", ex: { de: "Der Apfel ist rot.", az: "Alma qırmızıdır." } },
-  { de: "blau", az: "mavi", emoji: "🔵", say: "blau", topic: "a1-5", ex: { de: "Der Himmel ist blau.", az: "Səma mavidir." } },
-  { de: "gelb", az: "sarı", emoji: "🟡", say: "qelp", topic: "a1-5", ex: { de: "Die Sonne ist gelb.", az: "Günəş sarıdır." } },
-  { de: "grün", az: "yaşıl", emoji: "🟢", say: "qrün", topic: "a1-5", ex: { de: "Das Gras ist grün.", az: "Ot yaşıldır." } },
 
   // A1.6 Heyvanlar
   { de: "Hund", article: "der", az: "it", emoji: "🐶", say: "hunt", topic: "a1-6", ex: { de: "Der Hund spielt.", az: "İt oynayır." } },
