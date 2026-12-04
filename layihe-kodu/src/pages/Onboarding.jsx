@@ -216,7 +216,7 @@ export default function Onboarding() {
               <Star className="w-6" /> {WELCOME_STARS} hədiyyə ulduz
             </p>
             <button onClick={finish} className="mt-8 w-full rounded-full bg-lilac-deep py-4 font-display text-xl font-semibold text-white shadow-pop transition hover:-translate-y-0.5">
-              Macəraya başla ➜
+              Macəraya başla →
             </button>
           </div>
         ) : (
@@ -364,7 +364,7 @@ export default function Onboarding() {
                   </button>
                 ) : (
                   <button onClick={next} className="rounded-full bg-lilac-deep px-8 py-3.5 font-display text-lg font-semibold text-white shadow-pop transition hover:-translate-y-0.5">
-                    Davam et ➜
+                    Davam et →
                   </button>
                 )}
               </div>

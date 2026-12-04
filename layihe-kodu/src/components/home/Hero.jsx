@@ -28,7 +28,7 @@ export default function Hero() {
         )}
         {bg.fx.includes("sweep") && moving && <div className="lumio-sweep absolute inset-0" />}
         {moving && <Particles fx={bg.fx} className="absolute inset-0 h-full w-full" />}
-        <a href="#/fon" className="absolute right-4 top-4 rounded-full bg-white/85 px-4 py-2 text-sm font-bold text-lilac-deep shadow-soft backdrop-blur hover:bg-white">🎨 Fonu dəyiş</a>
+        <a href="#/fon" className="absolute right-4 top-4 rounded-full bg-white/85 px-4 py-2 text-sm font-bold text-lilac-deep shadow-soft backdrop-blur hover:bg-white">Fonu dəyiş</a>
 
         <Star className="absolute left-[6%] top-[12%] hidden w-7 animate-twinkle sm:block" />
         <Sparkle className="absolute right-[4%] top-[42%] hidden w-6 text-white animate-twinkle [animation-delay:.7s] sm:block" />
@@ -49,7 +49,7 @@ export default function Hero() {
               ▶ Öyrənməyə başla
             </a>
             <a href="#/oyunlar" className="inline-flex items-center gap-2 rounded-full bg-sun px-7 py-3.5 font-display text-lg font-semibold text-ink shadow-[0_6px_0_0_rgb(168_107_0_/_0.35)] transition hover:-translate-y-0.5">
-              🎮 Oyna, ulduz qazan
+              Oyna, ulduz qazan
             </a>
           </div>
         </div>

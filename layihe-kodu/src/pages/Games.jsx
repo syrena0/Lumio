@@ -1,3 +1,4 @@
+import { getQuery } from "@/lib/router";
 import { useEffect, useMemo, useState } from "react";
 import { useStore, reviewWords } from "@/lib/store";
 import { words } from "@/data/words";
@@ -9,6 +10,7 @@ import Memory from "@/components/arena/Memory";
 import MatchBoard from "@/components/games/MatchBoard";
 import { Star } from "@/components/Decor";
 import { cn } from "@/lib/utils";
+import PageHeader from "@/components/PageHeader";
 
 const ROUNDS = 8;
 const shuffle = (a) => [...a].sort(() => Math.random() - 0.5);
@@ -303,12 +305,13 @@ function PicturePairs({ onExit }) {
 const GAME_COMPONENTS = { g1: FindTheWord, g2: MemoryGame, g3: ListenPick, g4: FillBlank, g5: PicturePairs };
 
 export default function Games() {
-  const [playing, setPlaying] = useState(null);
+  // #/oyunlar?g=g3 — ana ekrandan birbaşa oyunu açmaq üçün
+  const [playing, setPlaying] = useState(() => (GAME_COMPONENTS[getQuery("g")] ? getQuery("g") : null));
   const Game = playing ? GAME_COMPONENTS[playing] : null;
 
   // Menyudan yenidən "Oyunlar"a basanda oyun siyahısına qayıt
   useEffect(() => {
-    const back = () => setPlaying(null);
+    const back = () => setPlaying(GAME_COMPONENTS[getQuery("g")] ? getQuery("g") : null);
     window.addEventListener("hashchange", back);
     return () => window.removeEventListener("hashchange", back);
   }, []);
@@ -319,19 +322,20 @@ export default function Games() {
         <Game onExit={() => setPlaying(null)} />
       ) : (
         <>
-          <h1 className="text-center text-4xl font-extrabold text-lilac-deep">Oyna və öyrən</h1>
-          <p className="mt-2 text-center text-lg text-ink-soft">Hər düzgün cavaba ulduz qazan, sonra qarderobda avatarını bəzə!</p>
-          <ul className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
-            {games.map((g) => (
-              <li key={g.id}>
-                <button onClick={() => setPlaying(g.id)} className="group block w-full overflow-hidden rounded-3xl bg-white p-2 text-left shadow-soft ring-1 ring-lilac/15 transition hover:-translate-y-1">
-                  <div className={cn("relative flex aspect-[4/3] items-center justify-center rounded-2xl bg-gradient-to-br", g.tone)}>
-                    <span className="text-6xl transition-transform group-hover:scale-110">{g.emoji}</span>
+          <PageHeader de="Die Spiele" title="Oyna və öyrən" sub="Hər düzgün cavaba ulduz qazan, sonra qarderobda avatarını bəzə!" />
+          <ul className="mt-6 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
+            {games.map((g, i) => (
+              <li key={g.id} className={cn("flex", i === games.length - 1 && games.length % 2 === 1 && "col-span-2 md:col-span-1")}>
+                <button onClick={() => setPlaying(g.id)} className="group flex w-full flex-col overflow-hidden rounded-3xl bg-white p-2 text-left shadow-soft ring-1 ring-lilac/15 transition hover:-translate-y-1">
+                  <div className={cn("relative flex w-full items-center justify-center rounded-2xl bg-gradient-to-br", g.tone, i === games.length - 1 && games.length % 2 === 1 ? "aspect-[8/3] md:aspect-[4/3]" : "aspect-[4/3]")}>
+                    <span className="text-6xl transition-transform group-hover:scale-110" aria-hidden="true">{g.emoji}</span>
                   </div>
-                  <div className="p-3 text-center">
-                    <h3 className="font-display text-lg font-extrabold">{g.title}</h3>
-                    <p className="text-xs text-ink-soft">{g.text}</p>
-                    <span className="mt-3 inline-block rounded-full bg-mint-deep px-4 py-1.5 text-sm font-bold text-white">▶ Oyna</span>
+                  <div className="flex w-full flex-1 flex-col items-center p-3 text-center">
+                    <h3 className="font-display text-lg font-extrabold leading-tight">{g.title}</h3>
+                    <p className="mt-1 line-clamp-2 text-sm text-ink-soft">{g.text}</p>
+                    <span className="mt-auto pt-3">
+                      <span className="inline-block rounded-full bg-mint-deep px-5 py-2 text-sm font-bold text-white">Oyna</span>
+                    </span>
                   </div>
                 </button>
               </li>

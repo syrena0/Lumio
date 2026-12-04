@@ -74,7 +74,7 @@ export const WATCHES = [
 export const wearItems = [
   ...WEAR_PARTS.flatMap((w) =>
     (w.hair ? HAIR_COLORS : CLOTH_COLORS).map(([cid, cname, hex]) => ({
-      id: `wear-${w.part}-${cid}`, slot: `wear-${w.part}`, part: w.part, wear: true, name: `${cname} ${w.label.toLowerCase()}`, color: hex, css: hex, price: w.price, for: w.for,
+      id: `wear-${w.part}-${cid}`, slot: `wear-${w.part}`, part: w.part, wear: true, name: `${cname} ${w.label.toLowerCase()}`, short: cname, color: hex, css: hex, price: w.price, for: w.for,
     }))
   ),
   ...WATCHES.map((w) => ({ ...w, slot: "watch", wear: true, for: ["leo", "mia"], css: w.band })),

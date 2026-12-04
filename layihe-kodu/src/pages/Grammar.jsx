@@ -121,7 +121,7 @@ function Topic({ topic }) {
       </div>
 
       <div className="mt-6 rounded-[2rem] bg-white/95 p-5 shadow-soft sm:p-6">
-        <h2 className="mb-4 text-2xl font-bold">🎯 Özünü yoxla</h2>
+        <h2 className="mb-4 text-2xl font-bold">Özünü yoxla</h2>
         <Quiz key={topic.id} topic={topic} />
       </div>
 
@@ -142,7 +142,7 @@ export default function Grammar() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="rounded-[2rem] bg-white/95 p-6 shadow-soft sm:p-8">
-        <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-sun-deep">Die Grammatik</p>
+        <p lang="de" className="text-sm font-extrabold uppercase tracking-[0.2em] text-sun-deep">Die Grammatik</p>
         <h1 className="mt-1 text-3xl font-bold text-lilac-deep sm:text-4xl">Qrammatika</h1>
         <p className="mt-2 text-ink-soft">Alman dilinin qaydalarını sadə nümunələrlə öyrən. Hər mövzunun sonunda kiçik test var. Hamısını düz etsən, 5 ulduz qazanırsan!</p>
       </div>

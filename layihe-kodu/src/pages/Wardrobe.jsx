@@ -119,7 +119,7 @@ export default function Wardrobe() {
             <Star className="w-6" /> {user.stars} ulduz
           </p>
           <p className="mt-3 text-sm text-ink-soft">Əşyaya bas: əvvəlcə avatarında sına, sonra almaq istəyib-istəmədiyini seç.</p>
-          <a href="#/oyunlar" className="mt-3 inline-block font-bold text-lilac-deep hover:underline">Daha çox ulduz topla ➜</a>
+          <a href="#/oyunlar" className="mt-3 inline-block font-bold text-lilac-deep hover:underline">Daha çox ulduz topla →</a>
           <a href="#/avatar" className="mt-2 block text-sm font-bold text-ink-soft hover:underline">Personajı dəyiş (Leo / Mia)</a>
         </aside>
 
@@ -159,7 +159,7 @@ export default function Wardrobe() {
               <p className="mt-1 text-ink-soft">Leo ilə Mia üçün yeni geyimlər hazırlayırıq.</p>
             </div>
           ) : (
-            <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-5">
               {list.map((item) => {
                 const owned = user.owned.includes(item.id);
                 const on = user.equipped[item.slot] === item.id;
@@ -188,10 +188,10 @@ export default function Wardrobe() {
                           {item.emoji ?? ""}
                         </span>
                       )}
-                      <span className="mt-3 font-display text-lg font-extrabold">{item.name}</span>
+                      <span className="mt-3 text-center font-display text-lg font-extrabold leading-tight">{item.short ?? item.name}</span>
                       <span
                         className={cn(
-                          "mt-2 flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-bold",
+                          "mt-2 flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-bold",
                           owned ? (on ? "bg-cream text-ink-soft" : "bg-mint-soft text-mint-deep") : afford ? "bg-sun text-ink" : "bg-cream text-ink-soft"
                         )}
                       >
@@ -199,7 +199,7 @@ export default function Wardrobe() {
                           on ? (item.slot === "bg" || item.slot === "frame" ? "Seçilib" : "Çıxart") : "Tax"
                         ) : (
                           <>
-                            👀 Sına · <Star className="w-4" /> {item.price}
+                            <Star className="w-4 text-sun-deep" /> {item.price}
                           </>
                         )}
                       </span>

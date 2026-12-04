@@ -3,7 +3,7 @@ import { GOALS } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 // Gündəlik hədəf seçimi: neçə dəqiqə → gündə neçə yeni söz
-export default function GoalPicker({ value, onSave, saveLabel = "Davam et ➜", compact = false }) {
+export default function GoalPicker({ value, onSave, saveLabel = "Davam et →", compact = false }) {
   const [pick, setPick] = useState(value?.minutes ?? null);
   return (
     <div className="w-full">

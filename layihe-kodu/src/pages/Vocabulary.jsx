@@ -101,34 +101,35 @@ export default function Vocabulary() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_17rem]">
-        <div className="min-w-0">
-          <h1 className="text-3xl font-bold text-lilac-deep sm:text-4xl">Söz kartları</h1>
+        <div className="min-w-0 rounded-[2rem] bg-white/95 p-5 shadow-soft sm:p-6">
+          <p lang="de" className="text-sm font-extrabold uppercase tracking-[0.2em] text-sun-deep">Die Wörter</p>
+          <h1 className="mt-1 text-3xl font-bold text-lilac-deep sm:text-4xl">Söz kartları</h1>
           <p className="mt-1 text-ink-soft">Kartı çevir, sözü dinlə, sonra “Bilirəm” və ya “Hələ bilmirəm” seç.</p>
 
           {/* Mövzu filtri */}
-          <div className="mt-5 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
-            <button onClick={() => setTopic("all")} className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-bold", topic === "all" ? "bg-lilac-deep text-white" : "bg-white hover:bg-lilac-soft")}>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button onClick={() => setTopic("all")} className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-bold", topic === "all" ? "bg-lilac-deep text-white" : "bg-cream hover:bg-lilac-soft")}>
               Bütün mövzular
             </button>
             {topics.filter((t) => words.some((w) => w.topic === t.id)).map((t) => (
-              <button key={t.id} onClick={() => setTopic(t.id)} className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-bold", topic === t.id ? "bg-lilac-deep text-white" : "bg-white hover:bg-lilac-soft")}>
-                {t.emoji} {t.title}
+              <button key={t.id} onClick={() => setTopic(t.id)} className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-bold", topic === t.id ? "bg-lilac-deep text-white" : "bg-cream hover:bg-lilac-soft")}>
+                {t.title}
               </button>
             ))}
           </div>
 
           {/* Kateqoriya */}
-          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="Söz kateqoriyası">
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="Söz kateqoriyası">
             {tabs.map((t) => (
               <button
                 key={t.id}
                 role="tab"
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
-                className={cn("flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-bold ring-2 transition", tab === t.id ? "bg-white ring-lilac-deep" : "bg-white/60 ring-transparent hover:bg-white")}
+                className={cn("flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-bold ring-2 transition", tab === t.id ? "bg-lilac-soft ring-lilac-deep" : "bg-cream ring-transparent hover:bg-lilac-soft")}
               >
-                <span>{t.emoji} {t.label}</span>
-                <span className="rounded-full bg-cream px-2 py-0.5 tabular-nums">{counts[t.id]}</span>
+                <span>{t.label}</span>
+                <span className="rounded-full bg-white px-2 py-0.5 tabular-nums">{counts[t.id]}</span>
               </button>
             ))}
           </div>
@@ -174,10 +175,10 @@ export default function Vocabulary() {
                 <p className="text-6xl">🎉</p>
                 <h2 className="mt-2 text-3xl font-bold">Bütün kartları keçdin!</h2>
                 <p className="mt-2 text-ink-soft">
-                  ✅ {Object.values(done).filter((s) => s === "learned").length} bilirəm · 🤔 {Object.values(done).filter((s) => s === "review").length} hələ bilmirəm
+                  {Object.values(done).filter((s) => s === "learned").length} bilirəm · {Object.values(done).filter((s) => s === "review").length} hələ bilmirəm
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <button onClick={() => setDeckKey((k) => k + 1)} className="rounded-full bg-lilac-deep px-6 py-3 font-display font-semibold text-white shadow-pop">🔁 Bir də keç</button>
+                  <button onClick={() => setDeckKey((k) => k + 1)} className="rounded-full bg-lilac-deep px-6 py-3 font-display font-semibold text-white shadow-pop">Bir də keç</button>
                   {counts.review > 0 && (
                     <button onClick={() => { setTab("review"); setDeckKey((k) => k + 1); }} className="rounded-full bg-rose-deep px-6 py-3 font-display font-semibold text-white">
                       Bilmədiyim sözləri təkrarla ({counts.review})
@@ -197,10 +198,10 @@ export default function Vocabulary() {
 
                 <div className="mx-auto mt-6 grid max-w-xl grid-cols-2 gap-3">
                   <button onClick={() => mark("review")} className="rounded-2xl bg-rose-soft py-4 font-display text-lg font-semibold text-rose-deep ring-2 ring-rose transition hover:-translate-y-0.5 active:scale-95">
-                    🤔 Hələ bilmirəm
+                    Hələ bilmirəm
                   </button>
                   <button onClick={() => mark("learned")} className="rounded-2xl bg-mint py-4 font-display text-lg font-semibold text-mint-deep ring-2 ring-mint-deep transition hover:-translate-y-0.5 active:scale-95">
-                    ✅ Bilirəm
+                    Bilirəm ✓
                   </button>
                 </div>
                 <div className="mx-auto mt-3 flex max-w-xl justify-between sm:hidden">

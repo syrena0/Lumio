@@ -29,7 +29,7 @@ export default function VoicePicker() {
   if (!lists.de.length && !lists.az.length) return null;
   return (
     <div className="mt-8 rounded-[2rem] bg-white/95 p-6 shadow-soft">
-      <h2 className="text-2xl font-bold">🔊 Səs seçimi</h2>
+      <h2 className="text-2xl font-bold">Səs seçimi</h2>
       <p className="mt-1 text-ink-soft">Səsə toxun, dinlə və ən xoşuna gələni seç. Ən təbii səslər Microsoft Edge brauzerində (“təbii” yazılanlar) olur.</p>
       {["de", "az"].map((key) =>
         lists[key].length ? (

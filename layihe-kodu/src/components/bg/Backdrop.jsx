@@ -51,8 +51,9 @@ export default function Backdrop({ bgId, motion = true }) {
           src={bg.src}
           alt=""
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: bg.focus, animation: moving ? "kenburns 38s ease-in-out infinite alternate" : "none", transformOrigin: bg.focus }}
+          className="absolute inset-0 h-full w-full scale-105 object-cover"
+          // arxa fon bir az yumşaldılır: kartların arxası sakit görünür, şəklin aydın versiyası ana ekranın yuxarısındadır
+          style={{ objectPosition: bg.focus, filter: "blur(3px) saturate(1.05)", animation: moving ? "kenburns 38s ease-in-out infinite alternate" : "none", transformOrigin: bg.focus }}
         />
       )}
       {moving && bg.fx.includes("sweep") && <div className="lumio-sweep absolute inset-0" />}

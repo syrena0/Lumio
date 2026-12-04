@@ -206,7 +206,7 @@ export default function Auth() {
               disabled={busy || waiting}
               className="w-full rounded-full bg-gradient-to-r from-[#8a5a12] via-[#b47b1c] to-[#8a5a12] py-4 font-display text-lg font-semibold text-white shadow-[0_6px_0_0_rgba(138,90,18,.3)] transition hover:-translate-y-0.5 disabled:opacity-60"
             >
-              {waiting ? "Yüklənir…" : busy ? "Gözləyin…" : isReg ? "Qeydiyyatdan keç ➜" : "Daxil ol ➜"}
+              {waiting ? "Yüklənir…" : busy ? "Gözləyin…" : isReg ? "Qeydiyyatdan keç →" : "Daxil ol →"}
             </button>
           </form>
 

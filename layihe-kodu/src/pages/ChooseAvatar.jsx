@@ -42,7 +42,7 @@ export default function ChooseAvatar() {
           <h1 className="mt-10 text-4xl font-bold sm:text-5xl">Gündəlik hədəfini seç</h1>
           <p className="mt-3 max-w-xl text-lg text-ink-soft">Hər gün neçə dəqiqə öyrənmək istəyirsən? Hədəfə görə sənə gündəlik söz planı hazırlayacağıq.</p>
           <div className="mt-10 w-full">
-            <GoalPicker onSave={(goal) => setProfile({ name: (name || user?.profile?.name || "").trim(), character: pick ?? user?.profile?.character, goal })} saveLabel="Macəraya başla ➜" />
+            <GoalPicker onSave={(goal) => setProfile({ name: (name || user?.profile?.name || "").trim(), character: pick ?? user?.profile?.character, goal })} saveLabel="Macəraya başla →" />
           </div>
           <p className="mt-4 text-sm font-semibold text-ink-soft">Hədəfi sonra “Mənim səhifəm”də dəyişə bilərsən.</p>
         </div>
@@ -113,7 +113,7 @@ export default function ChooseAvatar() {
           onClick={go}
           className="mt-8 rounded-full bg-lilac-deep px-10 py-4 font-display text-xl font-semibold text-white shadow-pop transition hover:-translate-y-0.5"
         >
-          {isChange ? "Yadda saxla ➜" : "Davam et ➜"}
+          {isChange ? "Yadda saxla →" : "Davam et →"}
         </button>
         {!isChange && (
           <p className="mt-4 flex items-center gap-1.5 font-bold text-sun-deep">

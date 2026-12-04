@@ -62,7 +62,7 @@ export function AchievementWatcher() {
       sessionStorage.setItem("lumio_goal_warned", "1");
       toast.warning(`Bugünkü hədəfə ${left} söz qalıb`, {
         description: "Söz kartları ilə bir az məşq edək?",
-        action: { label: "Başla ➜", onClick: () => navigate("/sozler") },
+        action: { label: "Başla →", onClick: () => navigate("/sozler") },
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

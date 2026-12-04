@@ -32,7 +32,7 @@ function LetterQuiz() {
   if (!rounds)
     return (
       <button onClick={start} className="rounded-full bg-lilac-deep px-7 py-3.5 font-display text-lg font-semibold text-white shadow-pop transition hover:-translate-y-0.5">
-        ▶ Oyuna başla
+        Oyuna başla
       </button>
     );
   if (i >= rounds.length)
@@ -116,7 +116,7 @@ export default function Alphabet() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="rounded-[2rem] bg-white/95 p-6 shadow-soft sm:p-8">
-        <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-sun-deep">Das Alphabet</p>
+        <p lang="de" className="text-sm font-extrabold uppercase tracking-[0.2em] text-sun-deep">Das Alphabet</p>
         <h1 className="mt-1 text-3xl font-bold text-lilac-deep sm:text-4xl">Alman əlifbası</h1>
         <p className="mt-2 text-ink-soft">Alman əlifbasında 26 hərf və 4 xüsusi hərf var. Hərfə toxun: onun adını və nümunə sözü eşidəcəksən.</p>
       </div>
@@ -170,7 +170,7 @@ export default function Alphabet() {
       </div>
 
       <div className="mt-6 rounded-[2rem] bg-gradient-to-r from-lilac-soft to-sky-soft p-6 text-center shadow-soft">
-        <h2 className="text-2xl font-bold text-lilac-deep">🎯 Hərfi tap</h2>
+        <h2 className="text-2xl font-bold text-lilac-deep">Hərfi tap</h2>
         <p className="mb-4 text-ink-soft">Hərfi dinlə və düzgün hərfi seç. Hər düz cavab 1 ulduzdur!</p>
         <LetterQuiz />
       </div>

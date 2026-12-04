@@ -97,7 +97,7 @@ function Result({ r, onAgain, onHub }) {
         </>
       )}
       {r.detail && <p className="mt-3 text-sm font-semibold text-ink-soft">{r.detail}</p>}
-      {r.newBest && <p className="mx-auto mt-3 w-fit rounded-full bg-mint-soft px-4 py-1 text-sm font-extrabold text-mint-deep">🎉 Yeni rekord!</p>}
+      {r.newBest && <p className="mx-auto mt-3 w-fit rounded-full bg-mint-soft px-4 py-1 text-sm font-extrabold text-mint-deep">Yeni rekord!</p>}
       <p className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-full bg-sun-soft px-5 py-2 font-display text-xl font-semibold text-sun-deep">
         +{r.earned} <Star className="w-6" /> {won && <span className="text-sm">(qələbə bonusu ilə)</span>}
       </p>
@@ -105,7 +105,7 @@ function Result({ r, onAgain, onHub }) {
       <ShareBox mode={r.mode} seed={r.seed} score={r.score} reply={Boolean(ch)} />
 
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <button onClick={onAgain} className="rounded-full bg-sun px-6 py-3 font-display font-semibold text-ink">🔁 Yenidən oyna</button>
+        <button onClick={onAgain} className="rounded-full bg-sun px-6 py-3 font-display font-semibold text-ink">Yenidən oyna</button>
         <button onClick={onHub} className="rounded-full px-6 py-3 font-bold text-ink-soft hover:bg-lilac-soft">Yarış meydanına qayıt</button>
       </div>
     </div>
@@ -130,7 +130,7 @@ function ArenaLeaderboard({ initialMode = "sprint", className }) {
     })),
     ...globalPlayers.filter((p) => !user.friends?.[`c-${p.id}`.slice(0, 40)]).map((p) => ({
       id: `g-${p.id}`, name: String(p.name || "LUMIO uşağı").slice(0, 20), character: p.character === "mia" ? "mia" : "leo",
-      equipped: p.equipped && typeof p.equipped === "object" ? p.equipped : {}, score: Math.max(0, Number(p[mode]) || 0), byline: "🌍 LUMIO",
+      equipped: p.equipped && typeof p.equipped === "object" ? p.equipped : {}, score: Math.max(0, Number(p[mode]) || 0), byline: "LUMIO",
     })),
   ]
     .filter((e) => e.id === "me" || e.score > 0)
@@ -138,17 +138,19 @@ function ArenaLeaderboard({ initialMode = "sprint", className }) {
     .map((e, i) => ({ ...e, rank: i + 1 }));
 
   const av = (e, size) => <Avatar size={size} character={e.character} equipped={e.equipped} />;
-  const podium = entries.filter((e) => e.score > 0).slice(0, 3).map((e) => ({ userId: e.id, userName: e.name, rank: e.rank, value: e.score, avatar: av(e, 64) }));
+  // Kürsü yalnız ən azı 2 nəfər olanda göstərilir (tək sütun boş görünürdü)
+  const scored = entries.filter((e) => e.score > 0);
+  const podium = (scored.length >= 2 ? scored : []).slice(0, 3).map((e) => ({ userId: e.id, userName: e.name, rank: e.rank, value: e.score, avatar: av(e, 64) }));
   const rankings = entries.map((e) => ({ userId: e.id, rank: e.rank, userName: e.name, byline: e.byline, value: e.score, displayed: true, avatar: av(e, 40) }));
 
   return (
     <div className={className}>
       <LeaderboardCard
-        title="🏆 Liderlik cədvəli"
+        title="Liderlik cədvəli"
         fromDate={new Date(user.createdAt ?? Date.now())}
         toDate={new Date()}
         currentUserId="me"
-        runOptions={Object.values(MODES).map((m) => ({ id: m.id, label: `${m.emoji} ${m.title}` }))}
+        runOptions={Object.values(MODES).map((m) => ({ id: m.id, label: m.title }))}
         selectedRunId={mode}
         onRunChange={setMode}
         podiumRankings={podium}
@@ -157,10 +159,9 @@ function ArenaLeaderboard({ initialMode = "sprint", className }) {
       />
       {entries.length === 1 && (
         <p className="mt-3 rounded-2xl bg-sky-soft p-4 text-sm font-semibold text-sky-deep">
-          Burada hələ dostun yoxdur. Bir oyun oyna və dostuna link göndər — o da oynayanda burada görünəcək!
+          Hələ burada təksən. Bir oyun oyna və dostunu çağır: o da oynayanda burada görünəcək!
         </p>
       )}
-      {!globalPlayers.length && <p className="mt-3 text-xs font-semibold text-ink-soft">🌍 Bütün LUMIO uşaqları ilə ümumi reytinq səhifə paylaşılanda burada görünəcək.</p>}
     </div>
   );
 }
@@ -247,7 +248,7 @@ export default function Arena() {
         <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-3">
           {Object.values(MODES).map((m) => (
             <div key={m.id} className="rounded-2xl bg-white/15 px-4 py-2 text-center">
-              <p className="text-xs font-bold text-white/80">{m.emoji} Rekord</p>
+              <p className="whitespace-nowrap text-xs font-bold text-white/85">{m.title}</p>
               <p className="font-display text-2xl font-bold">{user.arena?.[m.id] ?? 0}</p>
             </div>
           ))}
@@ -288,7 +289,7 @@ export default function Arena() {
                 <button onClick={() => play(m.id)} className="mt-4 w-full rounded-full bg-lilac-deep py-3 font-display text-lg font-semibold text-white shadow-pop transition hover:-translate-y-0.5">
                   ▶ Başla
                 </button>
-                <p className="mt-2 text-center text-xs font-semibold text-ink-soft">Oyundan sonra dostunu da çağıra bilərsən</p>
+                <p className="mt-2 text-center text-sm font-semibold text-ink-soft">Sonra dostunu da çağır!</p>
               </div>
             </article>
           ))}

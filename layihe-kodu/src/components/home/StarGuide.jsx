@@ -34,7 +34,7 @@ export default function StarGuide({ containerRef, step, motion = true }) {
   const pathRef = useRef(null);
   const starRef = useRef(null);
   const [geo, setGeo] = useState(null); // { h, d, stops: [{id, y}] }
-  const [desk, setDesk] = useState(() => typeof window !== "undefined" && window.innerWidth >= 1024);
+  const [desk, setDesk] = useState(() => typeof window !== "undefined" && window.innerWidth >= 1344);
   const moving = motion && !prefersReducedMotion();
 
   // Bölmələrin yerini ölç və yolu qur
@@ -42,7 +42,7 @@ export default function StarGuide({ containerRef, step, motion = true }) {
     const box = containerRef.current;
     if (!box) return;
     const measure = () => {
-      setDesk(window.innerWidth >= 1024);
+      setDesk(window.innerWidth >= 1344);
       const top = box.getBoundingClientRect().top + window.scrollY;
       const stops = STOPS.map((s) => {
         const el = box.querySelector(`[data-stop="${s.id}"]`);
@@ -60,7 +60,10 @@ export default function StarGuide({ containerRef, step, motion = true }) {
         const swing = i % 2 ? RAIL * 0.42 : -RAIL * 0.42;
         d += ` C ${a.x + swing} ${my - (b.y - a.y) * 0.2}, ${b.x - swing} ${my + (b.y - a.y) * 0.2}, ${b.x} ${b.y}`;
       }
-      setGeo({ h, d, stops: stops.map((s, i) => ({ ...s, x: pts[i + 1].x })) });
+      // yol kartların dərhal solunda dursun (geniş ekranda uzaq kənara düşməsin)
+      const card = box.querySelector("section > div");
+      const left = card ? Math.max(0, card.getBoundingClientRect().left - box.getBoundingClientRect().left - RAIL - 8) : 0;
+      setGeo({ h, d, left, stops: stops.map((s, i) => ({ ...s, x: pts[i + 1].x })) });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -145,7 +148,7 @@ export default function StarGuide({ containerRef, step, motion = true }) {
 
   if (!geo) return null;
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-0" style={{ width: RAIL, height: geo.h }}>
+    <div aria-hidden="true" className="pointer-events-none absolute top-0 z-0" style={{ left: geo.left, width: RAIL, height: geo.h }}>
       <svg ref={svgRef} width={RAIL} height={geo.h} className="absolute inset-0 overflow-visible">
         <defs>
           <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">

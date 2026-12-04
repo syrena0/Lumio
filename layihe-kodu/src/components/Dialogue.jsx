@@ -207,7 +207,7 @@ export default function Dialogue({ dialogue }) {
     <div className="rounded-[2rem] bg-white p-5 shadow-soft sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-display text-2xl font-bold text-lilac-deep">💬 {dialogue.title}</h3>
+          <h3 className="font-display text-2xl font-bold text-lilac-deep">{dialogue.title}</h3>
           <p className="text-sm font-semibold text-ink-soft">
             Addım {Math.min(pos, steps.length)} / {lines}
             {doneBefore && <span className="ml-2 rounded-full bg-mint-soft px-2 py-0.5 text-xs font-extrabold text-mint-deep">✓ Tamamlanıb · {doneBefore.times} dəfə</span>}
@@ -299,7 +299,7 @@ export default function Dialogue({ dialogue }) {
         ) : (
           <div className="flex justify-center">
             <button onClick={next} disabled={typing} className="rounded-full bg-lilac-deep px-8 py-3.5 font-display text-lg font-semibold text-white shadow-pop transition hover:-translate-y-0.5 disabled:opacity-60">
-              {pos === 0 ? "▶ Dialoqu başlat" : "Növbəti ➜"}
+              {pos === 0 ? "▶ Dialoqu başlat" : "Növbəti →"}
             </button>
           </div>
         )}

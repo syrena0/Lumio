@@ -106,7 +106,7 @@ const LeaderboardCard = React.forwardRef<HTMLDivElement, LeaderboardCardProps>(
           ) : null}
         </div>
 
-        <LeaderboardPodium rankings={podiumRankings} className="mb-6" />
+        {podiumRankings.length > 0 && <LeaderboardPodium rankings={podiumRankings} className="mb-6" />}
 
         <LeaderboardRankings
           rankings={rankings}

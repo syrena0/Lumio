@@ -51,7 +51,7 @@ function InviteBox() {
 
   return (
     <div className="rounded-3xl bg-lilac-soft p-5">
-      <p className="font-display text-lg font-semibold text-lilac-deep">💌 Dostluq linkin</p>
+      <p className="font-display text-lg font-semibold text-lilac-deep">Dostluq linkin</p>
       <p className="mt-1 text-sm text-ink-soft">Linki dostuna göndər. O, linki açıb “Qəbul et” basan kimi dost olacaqsınız.</p>
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
         <input readOnly value={link} onFocus={(e) => (e.target.select(), social.openInvite())} className="min-w-0 flex-1 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-ink-soft outline-none" />
@@ -59,7 +59,7 @@ function InviteBox() {
           {copied ? "✓ Kopyalandı" : "Paylaş / Kopyala"}
         </button>
       </div>
-      <p className="mt-2 text-xs text-ink-soft">🔒 Linkdə yalnız adın və avatarın var.</p>
+      <p className="mt-2 text-sm text-ink-soft">Linkdə yalnız adın və avatarın var.</p>
     </div>
   );
 }
@@ -140,7 +140,7 @@ export default function Friends() {
           <div className="flex gap-2">
             {!ownOffer && !alreadyFriend && (
               <button onClick={() => (social.accept({ ...offer, fromLink: true }), closeOffer())} className="rounded-full bg-lilac-deep px-6 py-3 font-display font-semibold text-white shadow-pop">
-                Qəbul et 🤝
+                Qəbul et
               </button>
             )}
             <button onClick={closeOffer} className="rounded-full px-4 py-3 font-bold text-ink-soft hover:bg-white">
@@ -153,7 +153,7 @@ export default function Friends() {
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_24rem]">
         <div className="min-w-0 space-y-6">
           {social.incoming.length > 0 && (
-            <Card title={`💌 Dostluq istəkləri (${social.incoming.length})`}>
+            <Card title={`Dostluq istəkləri (${social.incoming.length})`}>
               <ul className="space-y-3">
                 {social.incoming.map((d) => (
                   <li key={d.uid} className="flex flex-wrap items-center gap-3 rounded-2xl bg-cream p-3">
@@ -184,9 +184,9 @@ export default function Friends() {
                           <p className="text-xs font-bold text-ink-soft">{f.mutual === false ? "Qəbul etməsini gözləyirik…" : `Ən yaxşı yarış xalı: ${best}`}</p>
                         </div>
                       </div>
-                      {last && <p className="mt-3 rounded-2xl bg-white px-3 py-2 text-sm font-semibold">🔔 {f.name} {last.text} <span className="text-ink-soft">· {ago(last.at)}</span></p>}
+                      {last && <p className="mt-3 rounded-2xl bg-white px-3 py-2 text-sm font-semibold">{f.name} {last.text} <span className="text-ink-soft">· {ago(last.at)}</span></p>}
                       <div className="mt-3 flex gap-2">
-                        <a href="#/yaris" className="flex-1 rounded-full bg-lilac-deep py-2 text-center text-sm font-bold text-white">⚔️ Yarışa çağır</a>
+                        <a href="#/yaris" className="flex-1 rounded-full bg-lilac-deep py-2 text-center text-sm font-bold text-white">Yarışa çağır</a>
                         <button onClick={() => window.confirm(`${f.name} dostlar siyahısından çıxarılsın?`) && social.remove(f.uid)} className="rounded-full bg-white px-3 py-2 text-sm font-bold text-ink-soft">Çıxar</button>
                       </div>
                     </li>
@@ -220,7 +220,7 @@ export default function Friends() {
           </Card>
         </div>
 
-        <Card title="🔔 Bildirişlər" className="h-fit">
+        <Card title="Bildirişlər" className="h-fit">
           {social.activity.length === 0 ? (
             <p className="text-sm text-ink-soft">Dostların söz öyrənəndə, rekord qıranda və dərs bitirəndə burada görəcəksən. Məsələn: “Murad bu gün 5 söz öyrəndi”.</p>
           ) : (

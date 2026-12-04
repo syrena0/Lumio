@@ -27,7 +27,7 @@ function Ring({ value, max, color, label, unit }) {
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="font-display text-3xl font-bold">{value}<span className="text-lg text-ink-soft">/{max}</span></span>
-          <span className="text-xs font-bold text-ink-soft">{unit}</span>
+          <span className="text-sm font-bold text-ink-soft">{unit}</span>
         </div>
       </div>
       <span className="mt-2 font-bold">{label}</span>
@@ -68,7 +68,7 @@ export default function Dashboard() {
       <div className="flex flex-col items-center gap-5 rounded-[2rem] bg-white p-6 shadow-soft sm:flex-row sm:p-8">
         <Avatar size={110} />
         <div className="flex-1 text-center sm:text-left">
-          <h1 className="text-3xl font-bold sm:text-4xl">Hallo, {user.profile.name}! 👋</h1>
+          <h1 className="text-3xl font-bold sm:text-4xl">Hallo, {user.profile.name}!</h1>
           <p className="mt-1 text-lg text-ink-soft">
             Gündəlik hədəfin: <b className="text-lilac-deep">{goal.minutes === 30 ? "30+" : goal.minutes} dəqiqə · {goal.words} söz</b>
             <button onClick={() => setEditGoal((e) => !e)} className="ml-2 text-sm font-bold text-sky-deep hover:underline">dəyiş</button>
@@ -86,12 +86,12 @@ export default function Dashboard() {
           <div className="rounded-3xl bg-rose-soft px-5 py-3 text-center">
             <p className={cn("text-4xl", streak > 0 && "animate-float")}>🔥</p>
             <p className="font-display text-2xl font-bold text-rose-deep">{streak}</p>
-            <p className="text-xs font-bold text-rose-deep">gün ardıcıl</p>
+            <p className="text-sm font-bold text-rose-deep">gün ardıcıl</p>
           </div>
           <div className="rounded-3xl bg-sun-soft px-5 py-3 text-center">
             <Star className="mx-auto w-10" />
             <p className="font-display text-2xl font-bold text-sun-deep">{user.stars}</p>
-            <p className="text-xs font-bold text-sun-deep">ulduz</p>
+            <p className="text-sm font-bold text-sun-deep">ulduz</p>
           </div>
         </div>
       </div>
@@ -112,7 +112,7 @@ export default function Dashboard() {
             : `Unutma: bugünkü hədəfə ${leftWords} söz${leftMin > 0 ? ` və ${leftMin} dəqiqə` : ""} qalıb!`}
         </p>
         {!goalDone && (
-          <a href="#/oyunlar" className="rounded-full bg-lilac-deep px-6 py-3 font-display font-semibold text-white shadow-pop">Məşq et ➜</a>
+          <a href="#/oyunlar" className="rounded-full bg-lilac-deep px-6 py-3 font-display font-semibold text-white shadow-pop">Məşq et →</a>
         )}
       </div>
 
@@ -178,20 +178,20 @@ export default function Dashboard() {
                   >
                     {d.met ? "✓" : d.active ? "🔥" : ""}
                   </span>
-                  <span className="text-xs font-bold text-ink-soft">{d.label}</span>
+                  <span className="text-sm font-bold text-ink-soft">{d.label}</span>
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-xs font-semibold text-ink-soft">🔥 məşq etdin · ✓ hədəfə çatdın</p>
+            <p className="mt-3 text-sm font-semibold text-ink-soft">🔥 məşq etdin · ✓ hədəfə çatdın</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-3xl bg-white p-4 text-center shadow-soft">
               <p className="font-display text-3xl font-bold text-sky-deep">{totalLearned}</p>
-              <p className="text-xs font-bold text-ink-soft">cəmi öyrənilən söz</p>
+              <p className="text-sm font-bold text-ink-soft">cəmi öyrənilən söz</p>
             </div>
             <div className="rounded-3xl bg-white p-4 text-center shadow-soft">
               <p className="font-display text-3xl font-bold text-rose-deep">{review.length}</p>
-              <p className="text-xs font-bold text-ink-soft">təkrarlamalı</p>
+              <p className="text-sm font-bold text-ink-soft">təkrarlamalı</p>
             </div>
           </div>
         </div>
@@ -200,7 +200,7 @@ export default function Dashboard() {
       {/* Təkrar siyahısı */}
       <div className="mt-6 rounded-[2rem] bg-white p-6 shadow-soft">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl font-bold text-rose-deep">🔁 Təkrarla — səhv etdiyin sözlər</h2>
+          <h2 className="text-2xl font-bold text-rose-deep">Təkrarla: səhv etdiyin sözlər</h2>
           {review.length > 0 && <a href="#/oyunlar" className="rounded-full bg-rose-deep px-5 py-2.5 font-display font-semibold text-white">Bu sözləri məşq et</a>}
         </div>
         {review.length === 0 ? (

@@ -15,5 +15,5 @@ export const games = [
   { id: "g2", title: "Yaddaş kartları", text: "Sözü tərcüməsi ilə cütləşdir", emoji: "🃏", tone: "from-rose-soft to-rose" },
   { id: "g3", title: "Dinlə və seç", text: "Eşitdiyin sözün şəklini tap", emoji: "🎧", tone: "from-lilac-soft to-lilac" },
   { id: "g4", title: "Cümləni tamamla", text: "Boş yerə düzgün sözü qoy", emoji: "✏️", tone: "from-sun-soft to-sun" },
-  { id: "g5", title: "Emoji uyğunlaşdırma", text: "Emojini uyğun alman sözü ilə birləşdir", emoji: "🧩", tone: "from-mint-soft to-mint" },
+  { id: "g5", title: "Emoji uyğunlaşdırma", text: "Emojini alman sözü ilə birləşdir", emoji: "🧩", tone: "from-mint-soft to-mint" },
 ];

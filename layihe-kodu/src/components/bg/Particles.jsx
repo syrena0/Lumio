@@ -201,19 +201,23 @@ const FX = {
       return p.x < w + 120;
     },
   },
+  // Yumşaq kənarlı buludlar: bir neçə radial qradiyent üst-üstə (boz dairə görünməsin)
   clouds: {
-    n: 2.2,
-    make: (w, h, init) => ({ x: init ? rnd(-200, w) : -360, y: rnd(0, h * 0.3), r: rnd(70, 150), v: rnd(0.08, 0.2) }),
+    n: 1.6,
+    make: (w, h, init) => ({ x: init ? rnd(-200, w) : -420, y: rnd(h * 0.02, h * 0.28), r: rnd(60, 110), v: rnd(0.06, 0.16), puffs: Array.from({ length: 5 }, (_, i) => [i * 0.55 - 1.1 + rnd(-0.1, 0.1), rnd(-0.25, 0.15), rnd(0.75, 1.15)]) }),
     step(p, c, w) {
       p.x += p.v;
-      c.globalAlpha = 0.22;
-      c.fillStyle = "#ffffff";
-      for (const [dx, dy, k] of [[0, 0, 1], [p.r * 0.8, -p.r * 0.25, 0.8], [p.r * 1.5, 0, 0.7], [-p.r * 0.7, p.r * 0.1, 0.65]]) {
-        c.beginPath();
-        c.arc(p.x + dx, p.y + dy, p.r * k * 0.6, 0, 6.3);
-        c.fill();
+      c.globalAlpha = 1;
+      for (const [dx, dy, k] of p.puffs) {
+        const cx = p.x + dx * p.r, cy = p.y + dy * p.r, rr = p.r * k;
+        const g = c.createRadialGradient(cx, cy, 0, cx, cy, rr);
+        g.addColorStop(0, "rgba(255,255,255,.32)");
+        g.addColorStop(0.55, "rgba(255,255,255,.16)");
+        g.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = g;
+        c.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
       }
-      return p.x < w + 400;
+      return p.x < w + 500;
     },
   },
   mist: {

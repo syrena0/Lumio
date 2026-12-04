@@ -86,15 +86,15 @@ export default function AskAI() {
 
   return (
     <section className="mx-auto flex max-w-3xl flex-col px-4 py-8 sm:px-6" style={{ minHeight: "calc(100vh - 5rem)" }}>
-      <div className="flex items-center gap-4 rounded-[2rem] bg-gradient-to-r from-sky-soft to-lilac-soft p-5">
+      <div className="flex items-center gap-4 rounded-[2rem] bg-white/95 p-5 shadow-soft">
         <CharacterAvatar who="leo" className="h-16 w-16 ring-4" />
         <div>
           <h1 className="text-2xl font-bold text-sky-deep sm:text-3xl">Leodan soruş</h1>
-          <p className="text-sm font-semibold text-ink-soft">Almanca ilə bağlı nə sualın varsa, yaz. Mavi sözlərə bassan, onları dinləyə bilərsən!</p>
+          <p className="text-ink-soft">Almanca ilə bağlı nə sualın varsa, yaz. Mavi sözlərə bassan, onları dinləyə bilərsən!</p>
         </div>
       </div>
 
-      <div className="mt-6 flex-1 space-y-4">
+      <div className="mt-6 flex-1 space-y-4 rounded-[2rem] bg-white/70 p-4 shadow-soft backdrop-blur-sm sm:p-5">
         {messages.map((m, i) =>
           m.role === "assistant" ? (
             <div key={i} className="flex animate-pop-in items-end gap-3">

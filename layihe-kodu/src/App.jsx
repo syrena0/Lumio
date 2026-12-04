@@ -6,6 +6,7 @@ import Friends from "@/pages/Friends";
 import Backgrounds from "@/pages/Backgrounds";
 import Alphabet from "@/pages/Alphabet";
 import Grammar from "@/pages/Grammar";
+import About from "@/pages/About";
 import PageVoice from "@/components/PageVoice";
 import { setVoicePref } from "@/lib/speech";
 import { DEFAULT_BG } from "@/data/backgrounds";
@@ -43,7 +44,7 @@ const routes = {
   "/fon": () => <Backgrounds />,
   "/elifba": () => <Alphabet />,
   "/qrammatika": () => <Grammar />,
-  "/haqqimizda": () => <ComingSoon title="Haqqımızda" />,
+  "/haqqimizda": () => <About />,
 };
 
 export default function App() {
