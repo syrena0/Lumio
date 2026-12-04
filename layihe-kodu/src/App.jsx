@@ -7,6 +7,7 @@ import Backgrounds from "@/pages/Backgrounds";
 import Alphabet from "@/pages/Alphabet";
 import Grammar from "@/pages/Grammar";
 import PageVoice from "@/components/PageVoice";
+import { setVoicePref } from "@/lib/speech";
 import { DEFAULT_BG } from "@/data/backgrounds";
 import { useStore, isOnboarded } from "@/lib/store";
 import { useActivityTimer } from "@/lib/useActivityTimer";
@@ -51,6 +52,7 @@ export default function App() {
   const ready = isOnboarded(user?.profile);
   useActivityTimer(Boolean(user && ready));
   const motion = user?.settings?.motion !== false;
+  setVoicePref({ de: user?.settings?.voiceDe ?? null, az: user?.settings?.voiceAz ?? null });
   useEffect(() => {
     document.documentElement.classList.toggle("no-motion", !motion);
   }, [motion]);

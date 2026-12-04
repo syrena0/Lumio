@@ -84,7 +84,7 @@ function UserMenu() {
           {[
             ["/kabinet", "Mənim səhifəm"],
             ["/qarderob", "Qarderob və geyimlər"],
-            ["/fon", "Arxa plan"],
+            ["/fon", "Arxa plan və səs"],
             ["/dostlar", "Dostlar"],
             ["/avatar", "Personajı dəyiş"],
           ].map(([to, l]) => (

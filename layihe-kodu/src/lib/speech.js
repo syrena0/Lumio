@@ -40,32 +40,70 @@ function getTts() {
 }
 if (typeof window !== "undefined") setTimeout(getTts, 0);
 
-// Brauzer səsləri: ən təbii səsi seç
-const QUALITY = [/natural/i, /online/i, /neural/i, /google/i, /premium|enhanced|siri/i];
-function bestVoice(lang) {
+// Brauzer səsləri: cihazdakı ən təbii (neyron) səsi seç.
+// Sıra: Microsoft Edge "Natural" səsləri → Google → Apple Premium/Enhanced → qalanları. Robot səsləri (eSpeak) ən sonda.
+const PREFER = {
+  de: [/Katja.*Natural/i, /Conrad.*Natural/i, /Seraphina|Florian|Amala|Killian|Louisa|Kasper/i, /Natural|Neural/i, /Google Deutsch/i, /Anna.*(Premium|Enhanced)|Helena.*(Premium|Enhanced)|Markus.*(Premium|Enhanced)/i, /Premium|Enhanced|Siri/i, /Anna|Helena|Markus|Petra|Yannick/i, /Google/i],
+  az: [/Banu.*Natural/i, /Babek.*Natural/i, /Natural|Neural/i, /Emel|Ahmet/i, /Google Türkçe/i, /Yelda.*(Premium|Enhanced)/i, /Yelda/i, /Google/i],
+};
+const ROBOT = /espeak|festival|pico|mbrola/i;
+let preferred = { de: null, az: null }; // istifadəçinin seçdiyi səsin adı
+export function setVoicePref(pref) {
+  preferred = { ...preferred, ...pref };
+}
+export function voicesFor(lang) {
   const all = window.speechSynthesis?.getVoices?.() ?? [];
   const want = lang.slice(0, 2).toLowerCase();
   let list = all.filter((v) => v.lang?.toLowerCase().startsWith(want));
   if (!list.length && want === "az") list = all.filter((v) => v.lang?.toLowerCase().startsWith("tr"));
-  if (!list.length) return null;
-  const score = (v) => QUALITY.reduce((s, re, i) => s + (re.test(v.name) ? 10 - i : 0), 0);
-  return list.sort((a, b) => score(b) - score(a))[0];
+  const rules = PREFER[want] ?? [];
+  const score = (v) => {
+    if (ROBOT.test(v.name)) return -100;
+    const i = rules.findIndex((re) => re.test(v.name));
+    return (i === -1 ? 0 : 100 - i * 10) + (v.localService ? 0 : 1);
+  };
+  const sorted = list.sort((a, b) => score(b) - score(a));
+  const human = sorted.filter((v) => !ROBOT.test(v.name));
+  return human.length ? human : sorted; // robot səsi yalnız başqa səs yoxdursa
 }
-if (typeof window !== "undefined" && "speechSynthesis" in window) {
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+function bestVoice(lang) {
+  const list = voicesFor(lang);
+  const key = lang.startsWith("az") ? "az" : "de";
+  return list.find((v) => v.name === preferred[key]) ?? list[0] ?? null;
 }
+// Səslər bəzən gec yüklənir: ilk dəfə bir az gözləyirik
+let voicesReady = null;
+function waitVoices() {
+  if (voicesReady) return voicesReady;
+  voicesReady = new Promise((resolve) => {
+    const ss = window.speechSynthesis;
+    if (!ss) return resolve();
+    if (ss.getVoices().length) return resolve();
+    const done = () => resolve();
+    ss.addEventListener?.("voiceschanged", done, { once: true });
+    setTimeout(done, 1200);
+  });
+  return voicesReady;
+}
+if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.getVoices();
 
-function browserSpeak(text, lang) {
-  if (!("speechSynthesis" in window)) return Promise.resolve(false);
+async function browserSpeak(text, lang) {
+  if (!("speechSynthesis" in window)) return false;
+  await waitVoices();
   return new Promise((resolve) => {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     const v = bestVoice(lang);
     u.lang = v?.lang ?? lang;
-    if (v) u.voice = v;
-    u.rate = lang.startsWith("de") ? 0.88 : 0.95;
-    u.pitch = lang.startsWith("de") ? 1 : 1.05;
+    try {
+      if (v) u.voice = v;
+    } catch {
+      /* bəzi brauzerlər səsi dəyişməyə icazə vermir */
+    }
+    // Təbii temp: alman dili bir az yavaş və aydın, uşaq üçün
+    const natural = v && /Natural|Neural|Premium|Enhanced|Google/i.test(v.name);
+    u.rate = lang.startsWith("de") ? (natural ? 0.9 : 0.85) : 0.95;
+    u.pitch = 1;
     u.onend = u.onerror = () => resolve(true);
     window.speechSynthesis.speak(u);
     setTimeout(() => resolve(true), 8000);

@@ -1,6 +1,7 @@
 import { useStore } from "@/lib/store";
 import { BACKGROUNDS, BG_GROUPS, DEFAULT_BG, FX_LABEL } from "@/data/backgrounds";
 import { cn } from "@/lib/utils";
+import VoicePicker from "@/components/VoicePicker";
 
 // Arxa plan seçimi: qruplar + pastel rənglər + hərəkəti söndür
 export default function Backgrounds() {
@@ -13,7 +14,7 @@ export default function Backgrounds() {
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="flex flex-col flex-wrap gap-4 rounded-[2rem] bg-white/95 p-6 shadow-soft sm:flex-row sm:items-center sm:p-8">
         <div className="flex-1">
-          <h1 className="text-3xl font-bold text-lilac-deep sm:text-4xl">Arxa plan</h1>
+          <h1 className="text-3xl font-bold text-lilac-deep sm:text-4xl">Arxa plan və səs</h1>
           <p className="mt-1 text-ink-soft">Sevdiyin fonu seç. Saytın rəngləri də ona uyğun dəyişəcək.</p>
         </div>
         <label className="flex cursor-pointer items-center gap-3 rounded-full bg-lilac-soft px-4 py-2.5">
@@ -40,6 +41,8 @@ export default function Backgrounds() {
           </button>
         </label>
       </div>
+
+      <VoicePicker />
 
       {BG_GROUPS.map((g) => (
         <div key={g.id} className="mt-8">
