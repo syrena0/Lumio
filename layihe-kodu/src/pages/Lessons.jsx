@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { lesson1Lines } from "@/data/videoLesson1";
 import { lesson2Lines } from "@/data/videoLesson2";
+import { lesson3Lines } from "@/data/videoLesson3";
 import { topics } from "@/data/topics";
 import { lessons } from "@/data/lessons";
 import { dialogues } from "@/data/dialogues";
@@ -53,7 +54,7 @@ function LessonVideo({ lesson }) {
   const video = useRef(null);
   const [time, setTime] = useState(0);
   const [missing, setMissing] = useState(!lesson?.video);
-  const lines = { lesson1: lesson1Lines, lesson2: lesson2Lines }[lesson?.lines] ?? null;
+  const lines = { lesson1: lesson1Lines, lesson2: lesson2Lines, lesson3: lesson3Lines }[lesson?.lines] ?? null;
 
   const seek = (t) => {
     const v = video.current;
