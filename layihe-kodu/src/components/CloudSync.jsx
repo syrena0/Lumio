@@ -15,7 +15,7 @@ import { MODES } from "@/lib/challenge";
     social/<uid>            → dostluq: ad, avatar, göndərilən istəklər, dostlar, fəaliyyət lenti
 */
 
-const CloudContext = createContext({ cloud: null, globalPlayers: [], loaded: true, save: { mode: "local" }, social: null });
+export const CloudContext = createContext({ cloud: null, globalPlayers: [], loaded: true, save: { mode: "local" }, social: null });
 export const useCloud = () => useContext(CloudContext);
 
 // Brauzer yaddaşı həqiqətən işləyirmi (yoxsa yalnız müvəqqəti yaddaşdır)?
@@ -175,27 +175,7 @@ export function CloudProvider({ children }) {
   const out = social.out ?? [];
   const declined = social.declined ?? [];
 
-  // Öz fəaliyyətimi yarat: 5, 10, 15… söz; yarış rekordu; ardıcıl günlər; dərs
-  const learnedToday = user?.days?.[todayKey()]?.learned?.length ?? 0;
-  const streak = user ? streakOf(user.days) : 0;
-  const hasProfile = Boolean(user?.profile);
-  useEffect(() => {
-    if (!hasProfile) return;
-    const m = Math.floor(learnedToday / 5) * 5;
-    if (m > 0) pushFeed(`w-${todayKey()}-${m}`, `bu gün ${m} söz öyrəndi`);
-  }, [learnedToday, hasProfile, pushFeed]);
-  useEffect(() => {
-    if (hasProfile && streak >= 2) pushFeed(`s-${todayKey()}-${streak}`, `${streak} gündür ardıcıl öyrənir 🔥`);
-  }, [streak, hasProfile, pushFeed]);
-  useEffect(() => {
-    if (!hasProfile) return;
-    const a = JSON.parse(pArena);
-    for (const [mode, score] of Object.entries(a)) if (score > 0 && MODES[mode]) pushFeed(`a-${mode}-${score}`, `“${MODES[mode].title}” yarışında ${score} xal rekordu qırdı`);
-  }, [pArena, hasProfile, pushFeed]);
-  const doneDialogues = Object.keys(user?.dialogues ?? {}).join(",");
-  useEffect(() => {
-    for (const id of doneDialogues.split(",").filter(Boolean)) pushFeed(`d-${id}`, "dərsdəki dialoqu tamamladı");
-  }, [doneDialogues, pushFeed]);
+  useOwnFeed(user, pushFeed);
 
   // Öz dostluq sənədimi yaz: bu cihazdakı bütün LUMIO hesabları bir sənəddə
   const socialBody = useMemo(() => {
@@ -317,9 +297,37 @@ export function CloudProvider({ children }) {
   return <CloudContext.Provider value={{ cloud, globalPlayers, loaded, save, social: socialApi }}>{children}</CloudContext.Provider>;
 }
 
+
+// Öz fəaliyyətimi yarat: 5, 10, 15… söz; yarış rekordu; ardıcıl günlər; dərs (dostlar görür)
+export function useOwnFeed(user, pushFeed) {
+  const pArena = JSON.stringify(user?.arena ?? {});
+  const learnedToday = user?.days?.[todayKey()]?.learned?.length ?? 0;
+  const streak = user ? streakOf(user.days) : 0;
+  const hasProfile = Boolean(user?.profile);
+  useEffect(() => {
+    if (!hasProfile) return;
+    const m = Math.floor(learnedToday / 5) * 5;
+    if (m > 0) pushFeed(`w-${todayKey()}-${m}`, `bu gün ${m} söz öyrəndi`);
+  }, [learnedToday, hasProfile, pushFeed]);
+  useEffect(() => {
+    if (hasProfile && streak >= 2) pushFeed(`s-${todayKey()}-${streak}`, `${streak} gündür ardıcıl öyrənir 🔥`);
+  }, [streak, hasProfile, pushFeed]);
+  useEffect(() => {
+    if (!hasProfile) return;
+    const a = JSON.parse(pArena);
+    for (const [mode, score] of Object.entries(a)) if (score > 0 && MODES[mode]) pushFeed(`a-${mode}-${score}`, `“${MODES[mode].title}” yarışında ${score} xal rekordu qırdı`);
+  }, [pArena, hasProfile, pushFeed]);
+  const doneDialogues = Object.keys(user?.dialogues ?? {}).join(",");
+  useEffect(() => {
+    for (const id of doneDialogues.split(",").filter(Boolean)) pushFeed(`d-${id}`, "dərsdəki dialoqu tamamladı");
+  }, [doneDialogues, pushFeed]);
+
+}
+
 // Dəvəti qəbul edən: nəticəni göndərənin görə biləcəyi yerə yaz
 export async function postResult(cloud, code, body) {
   if (!cloud || !code) return false;
+  if (cloud.backend) return cloud.postResult(code, body);
   try {
     const ref = cloud.db.doc(`results/${cloud.uid}`);
     const snap = await ref.get();

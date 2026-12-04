@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { REMOTE, rpc, getSession, setSession } from "@/lib/supa";
 import { randomId, starsFor, WIN_BONUS } from "@/lib/challenge";
 
 /*
@@ -137,6 +138,15 @@ export function StoreProvider({ children }) {
 
   const register = async (rawEmail, password) => {
     const e = rawEmail.trim().toLowerCase();
+    if (REMOTE) {
+      // Serverdə hesab yarat; bu cihazda köhnə (yalnız yerli) hesab varsa, onun ulduzları köçürülür
+      const r = await rpc("lumio_register", { p_email: e, p_pass: password });
+      setSession(e, { token: r.token, id: r.id });
+      const h = await hash(e + "::" + password);
+      setUsers((all) => ({ ...all, [e]: { ...(all[e] ?? newUser(h)), passHash: h, updatedAt: Date.now() } }));
+      setEmail(e);
+      return;
+    }
     if (users[e]) throw new Error("Bu e-poçtla artıq hesab var. “Daxil ol” bölməsindən girin.");
     const h = await hash(e + "::" + password);
     setUsers((all) => ({ ...all, [e]: { ...newUser(h), updatedAt: Date.now() } }));
@@ -145,14 +155,54 @@ export function StoreProvider({ children }) {
 
   const login = async (rawEmail, password) => {
     const e = rawEmail.trim().toLowerCase();
+    const h = await hash(e + "::" + password);
+    if (REMOTE) {
+      let r;
+      try {
+        r = await rpc("lumio_login", { p_email: e, p_pass: password });
+      } catch (err) {
+        // Hesab serverdə yoxdur, amma bu cihazda köhnə hesab var: serverə köçür
+        if (err.code === "not_found" && users[e] && users[e].passHash === h) return register(e, password);
+        throw err;
+      }
+      setSession(e, { token: r.token, id: r.id });
+      const serverAt = r.state_at ? Date.parse(r.state_at) : 0;
+      setUsers((all) => {
+        const local = all[e];
+        const pick = r.state && (!local || (local.updatedAt ?? 0) <= serverAt) ? r.state : local ?? newUser(h);
+        return { ...all, [e]: { ...pick, passHash: h } };
+      });
+      setEmail(e);
+      return;
+    }
     const u = users[e];
     if (!u) throw new Error("Bu e-poçtla hesab tapılmadı. Əvvəlcə qeydiyyatdan keçin.");
-    const h = await hash(e + "::" + password);
     if (h !== u.passHash) throw new Error("Parol düzgün deyil. Yenidən yoxlayın.");
     setEmail(e);
   };
 
-  const logout = () => setEmail(null);
+  const logout = () => {
+    if (REMOTE && email) {
+      const s = getSession(email);
+      if (s) rpc("lumio_logout", { p_token: s.token }).catch(() => {});
+      setSession(email, null);
+    }
+    setEmail(null);
+  };
+
+  // Serverdəki daha yeni vəziyyəti qəbul et (başqa cihazda oynayıbsa)
+  const adopt = useCallback((e, state, at) => {
+    setUsers((all) => {
+      const local = all[e];
+      if (!state || (local && (local.updatedAt ?? 0) >= at)) return all;
+      return { ...all, [e]: { ...state, passHash: local?.passHash ?? state.passHash, updatedAt: at } };
+    });
+  }, []);
+
+  // Serverə keçid: sessiya açarı olmayan köhnə girişdən çıx (yenidən daxil olanda hesab köçürülür)
+  useEffect(() => {
+    if (REMOTE && email && !getSession(email)) setEmail(null);
+  }, [email]);
 
   const setProfile = (profile) => update((u) => ({ ...u, profile: { ...u.profile, ...profile } }));
   // Dostlar: { friends: {uid: {name, character, since}}, out: [uid], declined: [uid], inviteOpen, seenAt }
@@ -348,7 +398,7 @@ export function StoreProvider({ children }) {
 
   return (
     <StoreContext.Provider
-      value={{ user, users, email, hydrate, setSettings, updateSocial, pushFeed, recordSent, markSentDone, players, recordAnswer, setWordStatus, award, completeDialogue, addMinute, register, login, logout, setProfile, addStars, buy, toggleEquip, recordGame, recordArena, recordDuel, rememberFriend }}
+      value={{ user, users, email, hydrate, adopt, setSettings, updateSocial, pushFeed, recordSent, markSentDone, players, recordAnswer, setWordStatus, award, completeDialogue, addMinute, register, login, logout, setProfile, addStars, buy, toggleEquip, recordGame, recordArena, recordDuel, rememberFriend }}
     >
       {children}
     </StoreContext.Provider>

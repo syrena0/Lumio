@@ -7,10 +7,11 @@ export default function Backgrounds() {
   const { user, setSettings } = useStore();
   const current = user.settings?.bg ?? DEFAULT_BG;
   const motion = user.settings?.motion !== false;
+  const pageVoice = user.settings?.pageVoice !== false;
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="flex flex-col gap-4 rounded-[2rem] bg-white/95 p-6 shadow-soft sm:flex-row sm:items-center sm:p-8">
+      <div className="flex flex-col flex-wrap gap-4 rounded-[2rem] bg-white/95 p-6 shadow-soft sm:flex-row sm:items-center sm:p-8">
         <div className="flex-1">
           <h1 className="text-3xl font-bold text-lilac-deep sm:text-4xl">Arxa plan</h1>
           <p className="mt-1 text-ink-soft">Sevdiyin fonu seç. Saytın rəngləri də ona uyğun dəyişəcək.</p>
@@ -26,6 +27,17 @@ export default function Backgrounds() {
             <span className={cn("absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all", motion ? "left-7" : "left-1")} />
           </button>
           <span className="text-sm font-semibold text-ink-soft">{motion ? "açıq" : "söndürülüb"}</span>
+        </label>
+        <label className="flex cursor-pointer items-center gap-3 rounded-full bg-sky-soft px-4 py-2.5">
+          <span className="font-bold">Səhifə adları almanca 🔊</span>
+          <button
+            role="switch"
+            aria-checked={pageVoice}
+            onClick={() => setSettings({ pageVoice: !pageVoice })}
+            className={cn("relative h-8 w-14 rounded-full transition", pageVoice ? "bg-sky-deep" : "bg-ink-soft/40")}
+          >
+            <span className={cn("absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all", pageVoice ? "left-7" : "left-1")} />
+          </button>
         </label>
       </div>
 

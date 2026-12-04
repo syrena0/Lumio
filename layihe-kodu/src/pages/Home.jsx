@@ -277,6 +277,30 @@ function Words() {
   );
 }
 
+/* ── Əlifba və qrammatika ── */
+function Basics() {
+  const cards = [
+    { to: "#/elifba", de: "Das Alphabet", title: "Əlifba", text: "A-dan Z-yə, Ä Ö Ü ß ilə birlikdə. Hərfə toxun, dinlə!", icon: "🔤", tone: "from-sky-soft to-sky" },
+    { to: "#/qrammatika", de: "Die Grammatik", title: "Qrammatika", text: "der, die, das; ich bin; ich habe — sadə qaydalar və testlər.", icon: "🧩", tone: "from-mint-soft to-mint" },
+  ];
+  return (
+    <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
+      <div className="grid gap-5 md:grid-cols-2">
+        {cards.map((c) => (
+          <a key={c.to} href={c.to} className={`group flex items-center gap-5 rounded-[2.5rem] bg-gradient-to-br ${c.tone} p-6 shadow-soft transition hover:-translate-y-1 sm:p-8`}>
+            <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-white text-5xl shadow-soft transition group-hover:rotate-6" aria-hidden="true">{c.icon}</span>
+            <span className="min-w-0">
+              <span className="block text-xs font-extrabold uppercase tracking-[0.2em] text-ink-soft">{c.de}</span>
+              <span className="block font-display text-3xl font-bold">{c.title}</span>
+              <span className="mt-1 block text-ink">{c.text}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* ── Bu günkü addım (yuxarıda) ── */
 function TodayStep({ step, onGo }) {
   return (
@@ -308,6 +332,7 @@ export default function Home() {
         <Topics />
         <Lessons />
         <Words />
+        <Basics />
         <Games />
         <ArenaBanner />
       </div>

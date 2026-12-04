@@ -92,11 +92,9 @@ export default function Friends() {
             <p className="font-semibold text-ink-soft">Yüklənir…</p>
           ) : (
             <>
-              <p className="text-ink-soft">
-                Dostlar bölməsi LUMIO-nu <b>claude.ai</b> səhifəsində öz hesabınla açanda işləyir: orada dostluq istəkləri, dostların yenilikləri və bildirişlər ötürülür.
-              </p>
+              <p className="text-ink-soft">Dostlar bölməsi üçün hesabına yenidən daxil olmaq lazımdır.</p>
               <p className="mt-3 rounded-2xl bg-sun-soft p-4 text-sm font-bold text-sun-deep">
-                Bu səhifəni claude.ai-da aç və hesabına daxil ol. Sonra dostluq linkin burada görünəcək.
+                Avatar menyusundan “Hesabı dəyiş” bas və e-poçtunla yenidən daxil ol. Sonra dostluq linkin burada görünəcək.
               </p>
             </>
           )}
@@ -141,7 +139,7 @@ export default function Friends() {
           </div>
           <div className="flex gap-2">
             {!ownOffer && !alreadyFriend && (
-              <button onClick={() => (social.accept(offer), closeOffer())} className="rounded-full bg-lilac-deep px-6 py-3 font-display font-semibold text-white shadow-pop">
+              <button onClick={() => (social.accept({ ...offer, fromLink: true }), closeOffer())} className="rounded-full bg-lilac-deep px-6 py-3 font-display font-semibold text-white shadow-pop">
                 Qəbul et 🤝
               </button>
             )}

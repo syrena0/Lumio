@@ -218,8 +218,8 @@ export default function Auth() {
           </p>
 
           <p className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-ink-soft">
-            <span className={cn("h-2 w-2 rounded-full", save.mode === "cloud" ? "bg-mint-deep" : save.mode === "local" ? "bg-sky-deep" : "bg-rose-deep")} />
-            {save.mode === "cloud" ? "Hesab buludda saxlanılır — istənilən cihazdan daxil ola bilərsiniz" : save.mode === "local" ? "Hesab bu cihazda saxlanılır" : "Diqqət: bu baxışda yaddaş yoxdur. claude.ai-da hesabınıza daxil olun"}
+            <span className={cn("h-2 w-2 rounded-full", save.mode === "cloud" || save.mode === "server" ? "bg-mint-deep" : save.mode === "local" ? "bg-sky-deep" : "bg-rose-deep")} />
+            {save.mode === "server" ? "Hesab serverdə saxlanılır — istənilən cihazdan daxil ola bilərsiniz" : save.mode === "cloud" ? "Hesab buludda saxlanılır — istənilən cihazdan daxil ola bilərsiniz" : save.mode === "local" ? "Hesab bu cihazda saxlanılır" : "Diqqət: bu baxışda yaddaş yoxdur. claude.ai-da hesabınıza daxil olun"}
           </p>
         </div>
       </div>

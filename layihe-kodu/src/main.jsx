@@ -5,6 +5,11 @@ import { StoreProvider } from "@/lib/store";
 import { ToastProvider } from "@/components/toast/ToastProvider";
 import { CelebrationProvider } from "@/components/Celebration";
 import { CloudProvider } from "@/components/CloudSync";
+import { RemoteProvider } from "@/components/RemoteSync";
+import { REMOTE } from "@/lib/supa";
+
+// Vercel-də: Supabase serveri; claude.ai səhifəsində: claude.ai-ın öz bazası
+const Sync = REMOTE ? RemoteProvider : CloudProvider;
 import "./index.css";
 
 createRoot(document.getElementById("root")).render(
@@ -12,9 +17,9 @@ createRoot(document.getElementById("root")).render(
     <StoreProvider>
       <ToastProvider>
         <CelebrationProvider>
-          <CloudProvider>
+          <Sync>
             <App />
-          </CloudProvider>
+          </Sync>
         </CelebrationProvider>
       </ToastProvider>
     </StoreProvider>

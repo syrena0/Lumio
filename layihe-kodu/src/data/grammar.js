@@ -1,0 +1,183 @@
+// Uşaqlar üçün sadə qrammatika (A1). Hər mövzu: qısa izah, cədvəl, nümunələr, 4 sual.
+export const GRAMMAR = [
+  {
+    id: "artikel",
+    emoji: "🎨",
+    title: "Artikllər: der, die, das",
+    de: "Der, die, das",
+    intro: "Alman dilində hər ismin öz “köməkçi sözü” var. Buna artikl deyilir. Sözü həmişə artikli ilə birlikdə öyrən!",
+    tip: "Rəng oyunu: der — mavi 💙, die — qırmızı ❤️, das — yaşıl 💚.",
+    table: {
+      head: ["Artikl", "Nümunə", "Tərcümə"],
+      rows: [["der 💙", "der Hund", "it"], ["die ❤️", "die Katze", "pişik"], ["das 💚", "das Haus", "ev"], ["die (cəm)", "die Hunde", "itlər"]],
+    },
+    examples: [
+      { de: "Der Ball ist rot.", az: "Top qırmızıdır." },
+      { de: "Die Sonne ist gelb.", az: "Günəş sarıdır." },
+      { de: "Das Buch ist neu.", az: "Kitab təzədir." },
+    ],
+    quiz: [
+      { q: "___ Hund (it)", options: ["der", "die", "das"], answer: "der" },
+      { q: "___ Katze (pişik)", options: ["der", "die", "das"], answer: "die" },
+      { q: "___ Haus (ev)", options: ["der", "die", "das"], answer: "das" },
+      { q: "___ Sonne (günəş)", options: ["der", "die", "das"], answer: "die" },
+    ],
+  },
+  {
+    id: "sein",
+    emoji: "🙋",
+    title: "Mən, sən, o: sein (olmaq)",
+    de: "ich bin, du bist",
+    intro: "“sein” felli “olmaq” deməkdir. Özün haqqında danışanda “ich bin”, dostuna “du bist” deyirsən.",
+    tip: "Azərbaycan dilində “-am, -san” şəkilçiləri var, alman dilində isə ayrıca söz: bin, bist, ist.",
+    table: {
+      head: ["Kim?", "sein", "Tərcümə"],
+      rows: [["ich", "bin", "mən …am"], ["du", "bist", "sən …san"], ["er / sie / es", "ist", "o …dır"], ["wir", "sind", "biz …ıq"], ["ihr", "seid", "siz …sınız"], ["sie", "sind", "onlar …dırlar"]],
+    },
+    examples: [
+      { de: "Ich bin Leo.", az: "Mən Leoyam." },
+      { de: "Du bist mein Freund.", az: "Sən mənim dostumsan." },
+      { de: "Mia ist acht Jahre alt.", az: "Mia səkkiz yaşındadır." },
+    ],
+    quiz: [
+      { q: "Ich ___ Mia.", options: ["bin", "bist", "ist"], answer: "bin" },
+      { q: "Du ___ toll!", options: ["bin", "bist", "sind"], answer: "bist" },
+      { q: "Leo ___ mein Freund.", options: ["ist", "bin", "seid"], answer: "ist" },
+      { q: "Wir ___ Freunde.", options: ["ist", "sind", "bist"], answer: "sind" },
+    ],
+  },
+  {
+    id: "haben",
+    emoji: "🎒",
+    title: "Məndə var: haben",
+    de: "ich habe, du hast",
+    intro: "“haben” felli “sahib olmaq, malik olmaq” deməkdir. Azərbaycanca “məndə … var” kimi tərcümə olunur.",
+    tip: "Ich habe Hunger! = Mən acmışam! (sözbəsöz: Məndə aclıq var)",
+    table: {
+      head: ["Kim?", "haben", "Tərcümə"],
+      rows: [["ich", "habe", "məndə var"], ["du", "hast", "səndə var"], ["er / sie / es", "hat", "onda var"], ["wir", "haben", "bizdə var"]],
+    },
+    examples: [
+      { de: "Ich habe einen Hund.", az: "Mənim itim var." },
+      { de: "Hast du einen Ball?", az: "Sənin topun var?" },
+      { de: "Mia hat eine Katze.", az: "Mianın pişiyi var." },
+    ],
+    quiz: [
+      { q: "Ich ___ Hunger.", options: ["habe", "hast", "hat"], answer: "habe" },
+      { q: "___ du einen Bruder?", options: ["Habe", "Hast", "Hat"], answer: "Hast" },
+      { q: "Leo ___ einen Ball.", options: ["hat", "habe", "haben"], answer: "hat" },
+      { q: "Wir ___ Zeit.", options: ["hast", "haben", "hat"], answer: "haben" },
+    ],
+  },
+  {
+    id: "plural",
+    emoji: "🐶🐶",
+    title: "Bir və çox: cəm forması",
+    de: "ein Hund — zwei Hunde",
+    intro: "Azərbaycan dilində “-lar, -lər” əlavə edirik. Alman dilində sözün sonuna -e, -n, -er və ya -s gəlir, bəzən də sözün içində umlaut yaranır. Cəmdə artikl həmişə “die” olur!",
+    tip: "Cəm formasını hər sözlə birlikdə öyrən: der Hund → die Hunde.",
+    table: {
+      head: ["Tək", "Cəm", "Tərcümə"],
+      rows: [["der Hund", "die Hunde", "itlər"], ["die Katze", "die Katzen", "pişiklər"], ["das Kind", "die Kinder", "uşaqlar"], ["das Auto", "die Autos", "maşınlar"], ["der Apfel", "die Äpfel", "almalar"]],
+    },
+    examples: [
+      { de: "Ich habe zwei Katzen.", az: "Mənim iki pişiyim var." },
+      { de: "Die Kinder spielen.", az: "Uşaqlar oynayır." },
+    ],
+    quiz: [
+      { q: "der Hund → zwei ___", options: ["Hunde", "Hunden", "Hunds"], answer: "Hunde" },
+      { q: "die Katze → drei ___", options: ["Katzes", "Katzen", "Katze"], answer: "Katzen" },
+      { q: "Cəmdə artikl hansıdır?", options: ["der", "die", "das"], answer: "die" },
+      { q: "das Auto → zwei ___", options: ["Autos", "Autoen", "Auten"], answer: "Autos" },
+    ],
+  },
+  {
+    id: "fragen",
+    emoji: "❓",
+    title: "Sual sözləri",
+    de: "Wer? Was? Wo? Wie?",
+    intro: "Sual sözləri cümlənin əvvəlinə gəlir. Hamısı “W” hərfi ilə başlayır, ona görə onlara “W-sözlər” deyilir.",
+    tip: "W almanca [v] kimi oxunur: Wer [ver], Was [vas].",
+    table: {
+      head: ["Söz", "Tərcümə", "Nümunə"],
+      rows: [["Wer?", "Kim?", "Wer ist das?"], ["Was?", "Nə?", "Was ist das?"], ["Wo?", "Harada?", "Wo ist Mia?"], ["Wie?", "Necə?", "Wie heißt du?"], ["Wann?", "Nə vaxt?", "Wann spielen wir?"], ["Wie alt?", "Neçə yaşında?", "Wie alt bist du?"]],
+    },
+    examples: [
+      { de: "Wie heißt du? — Ich heiße Leo.", az: "Adın nədir? — Mənim adım Leodur." },
+      { de: "Wo wohnst du? — In Baku.", az: "Harada yaşayırsan? — Bakıda." },
+    ],
+    quiz: [
+      { q: "___ ist das? (Kim?)", options: ["Wer", "Was", "Wo"], answer: "Wer" },
+      { q: "___ ist mein Ball? (Harada?)", options: ["Wie", "Wo", "Was"], answer: "Wo" },
+      { q: "___ heißt du? (Necə?)", options: ["Wie", "Wer", "Wann"], answer: "Wie" },
+      { q: "___ ist das? 🍎 (Nə?)", options: ["Wo", "Was", "Wer"], answer: "Was" },
+    ],
+  },
+  {
+    id: "nicht",
+    emoji: "🙅",
+    title: "Yox demək: nicht və kein",
+    de: "nicht / kein",
+    intro: "Felli və sifəti inkar etmək üçün “nicht”, ismi inkar etmək üçün “kein / keine” işlədirik.",
+    tip: "Ich habe einen Hund. → Ich habe keinen Hund. (Mənim itim yoxdur.)",
+    table: {
+      head: ["Hə", "Yox", "Tərcümə"],
+      rows: [["Ich spiele.", "Ich spiele nicht.", "Oynamıram."], ["Das ist groß.", "Das ist nicht groß.", "Bu böyük deyil."], ["Das ist ein Ball.", "Das ist kein Ball.", "Bu top deyil."], ["Das ist eine Katze.", "Das ist keine Katze.", "Bu pişik deyil."]],
+    },
+    examples: [
+      { de: "Ich bin nicht müde.", az: "Mən yorğun deyiləm." },
+      { de: "Das ist kein Hund, das ist eine Katze!", az: "Bu it deyil, bu pişikdir!" },
+    ],
+    quiz: [
+      { q: "Ich bin ___ müde.", options: ["nicht", "kein", "keine"], answer: "nicht" },
+      { q: "Das ist ___ Ball.", options: ["nicht", "kein", "keine"], answer: "kein" },
+      { q: "Das ist ___ Katze.", options: ["kein", "keine", "nicht"], answer: "keine" },
+      { q: "Ich spiele heute ___.", options: ["nicht", "kein", "keine"], answer: "nicht" },
+    ],
+  },
+  {
+    id: "verb",
+    emoji: "🏃",
+    title: "Hərəkət sözləri: ich spiele",
+    de: "spielen, malen, lesen",
+    intro: "Feli işlədəndə onun sonu kimin danışdığına görə dəyişir: ich spiele, du spielst, er spielt.",
+    tip: "Qayda: ich → -e, du → -st, er/sie → -t, wir → -en.",
+    table: {
+      head: ["Kim?", "spielen (oynamaq)", "malen (rəsm çəkmək)"],
+      rows: [["ich", "spiele", "male"], ["du", "spielst", "malst"], ["er / sie", "spielt", "malt"], ["wir", "spielen", "malen"]],
+    },
+    examples: [
+      { de: "Ich spiele Fußball.", az: "Mən futbol oynayıram." },
+      { de: "Mia malt eine Blume.", az: "Mia çiçək çəkir." },
+      { de: "Wir lernen Deutsch.", az: "Biz alman dilini öyrənirik." },
+    ],
+    quiz: [
+      { q: "Ich ___ Fußball.", options: ["spiele", "spielst", "spielt"], answer: "spiele" },
+      { q: "Du ___ ein Bild.", options: ["male", "malst", "malen"], answer: "malst" },
+      { q: "Leo ___ Deutsch.", options: ["lernt", "lerne", "lernst"], answer: "lernt" },
+      { q: "Wir ___ zusammen.", options: ["spielt", "spielen", "spielst"], answer: "spielen" },
+    ],
+  },
+  {
+    id: "satz",
+    emoji: "🧩",
+    title: "Cümlə qurmaq: fel ikinci yerdə",
+    de: "Ich spiele heute.",
+    intro: "Alman cümləsində fel həmişə ikinci yerdə durur. Azərbaycan dilində isə fel adətən cümlənin sonunda olur. Sual cümləsində fel birinci yerə keçir.",
+    tip: "Ich (1) spiele (2) heute Fußball. → Heute (1) spiele (2) ich Fußball.",
+    table: {
+      head: ["1", "2 (fel)", "qalanı"],
+      rows: [["Ich", "spiele", "Fußball."], ["Heute", "spiele", "ich Fußball."], ["Mia", "trinkt", "Milch."], ["—", "Spielst", "du Fußball? (sual)"]],
+    },
+    examples: [
+      { de: "Ich esse einen Apfel.", az: "Mən alma yeyirəm." },
+      { de: "Trinkst du Milch?", az: "Sən süd içirsən?" },
+    ],
+    quiz: [
+      { q: "Düzgün cümləni seç:", options: ["Ich Fußball spiele.", "Ich spiele Fußball.", "Spiele ich Fußball."], answer: "Ich spiele Fußball." },
+      { q: "Sual cümləsini seç:", options: ["Du trinkst Milch.", "Trinkst du Milch?", "Milch du trinkst?"], answer: "Trinkst du Milch?" },
+      { q: "Heute ___ ich Deutsch.", options: ["lerne", "lernen", "lernst"], answer: "lerne" },
+      { q: "Fel alman cümləsində neçənci yerdədir?", options: ["1-ci", "2-ci", "sonda"], answer: "2-ci" },
+    ],
+  },
+];

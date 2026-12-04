@@ -72,6 +72,39 @@ function browserSpeak(text, lang) {
   });
 }
 
+// Vercel-dəki sayt: Azure təbii səsləri (/api/tts). Açar qoşulmayıbsa bir dəfə yoxlanır və brauzer səsinə keçilir.
+let azureOff = false;
+let current = null;
+const audioCache = new Map();
+async function azureSpeak(text, key) {
+  if (azureOff || typeof window === "undefined" || typeof window.claude?.use === "function" || !/^https?:$/.test(location.protocol)) return false;
+  try {
+    const id = `${key}:${text}`;
+    let url = audioCache.get(id);
+    if (!url) {
+      const r = await fetch(`/api/tts?l=${key}&t=${encodeURIComponent(text)}`);
+      if (r.status === 503 || r.status === 404) {
+        azureOff = true;
+        return false;
+      }
+      if (!r.ok || !(r.headers.get("content-type") ?? "").includes("audio")) return false;
+      url = URL.createObjectURL(await r.blob());
+      audioCache.set(id, url);
+    }
+    current?.pause();
+    const a = new Audio(url);
+    current = a;
+    await new Promise((resolve) => {
+      a.onended = a.onerror = resolve;
+      a.play().catch(resolve);
+      setTimeout(resolve, 15000);
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Mətni səsləndir. lang: "de-DE" (alman) və ya "az-AZ".
  * Qaytarır: "tts" | "browser" | "none"
@@ -80,6 +113,7 @@ export async function speak(text, lang = "de-DE") {
   const t = clean(text);
   if (!t) return "none";
   const key = lang.startsWith("az") ? "az" : "de";
+  if (await azureSpeak(t, key)) return "azure";
   const tts = await getTts();
   if (tts && !ttsBlocked) {
     try {
@@ -98,6 +132,7 @@ export async function speak(text, lang = "de-DE") {
 }
 
 export function stopSpeaking() {
+  current?.pause();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   getTts().then((t) => t?.stop?.().catch(() => {}));
 }

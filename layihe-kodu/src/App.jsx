@@ -4,6 +4,9 @@ import { useEffect } from "react";
 import Backdrop from "@/components/bg/Backdrop";
 import Friends from "@/pages/Friends";
 import Backgrounds from "@/pages/Backgrounds";
+import Alphabet from "@/pages/Alphabet";
+import Grammar from "@/pages/Grammar";
+import PageVoice from "@/components/PageVoice";
 import { DEFAULT_BG } from "@/data/backgrounds";
 import { useStore, isOnboarded } from "@/lib/store";
 import { useActivityTimer } from "@/lib/useActivityTimer";
@@ -37,6 +40,8 @@ const routes = {
   "/admin": () => <Admin />,
   "/dostlar": () => <Friends />,
   "/fon": () => <Backgrounds />,
+  "/elifba": () => <Alphabet />,
+  "/qrammatika": () => <Grammar />,
   "/haqqimizda": () => <ComingSoon title="Haqqımızda" />,
 };
 
@@ -79,6 +84,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       {backdrop}
+      <PageVoice path={path} enabled={user.settings?.pageVoice !== false} />
       <AchievementWatcher />
       <Navbar path={path} />
       {/* alt menyu məzmunu örtməsin */}

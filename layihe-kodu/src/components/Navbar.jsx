@@ -13,6 +13,8 @@ const links = [
   { to: "/", label: "Ana ekran" },
   { to: "/dersler", label: "Dərslər" },
   { to: "/sozler", label: "Sözlər" },
+  { to: "/elifba", label: "Əlifba" },
+  { to: "/qrammatika", label: "Qrammatika" },
   { to: "/oyunlar", label: "Oyunlar" },
   { to: "/yaris", label: "Yarış" },
   { to: "/dostlar", label: "Dostlar" },
@@ -23,7 +25,9 @@ const links = [
 function SaveStatus() {
   const { save } = useCloud();
   const view =
-    save.mode === "cloud"
+    save.mode === "server"
+      ? { dot: save.status === "error" ? "bg-rose-deep" : "bg-mint-deep", text: save.status === "saving" ? "Yadda saxlanılır…" : save.status === "error" ? "İnternet yoxdur, sonra yazılacaq" : "Serverdə yadda saxlanılır ✓", sub: "İstənilən cihazdan daxil ola bilərsən" }
+      : save.mode === "cloud"
       ? { dot: "bg-mint-deep", text: save.status === "saving" ? "Yadda saxlanılır…" : save.status === "error" ? "Bulud xətası, yenidən cəhd olunur" : "Buludda yadda saxlanılır ✓", sub: "Başqa cihazdan da açıla bilər" }
       : save.mode === "local"
       ? { dot: "bg-sky-deep", text: "Bu cihazda yadda saxlanılır ✓", sub: save.inArtifact ? "Buluda yazmaq üçün claude.ai-da daxil olun" : "Eyni brauzerdə açanda qalır" }
@@ -205,7 +209,7 @@ export default function Navbar({ path }) {
               <Link
                 to={l.to}
                 className={cn(
-                  "relative whitespace-nowrap rounded-full px-2.5 py-2 text-[0.95rem] font-bold transition-colors hover:text-lilac-deep 2xl:px-4",
+                  "relative whitespace-nowrap rounded-full px-2 py-2 text-[0.92rem] font-bold transition-colors hover:text-lilac-deep 2xl:px-4",
                   path === l.to ? "text-lilac-deep" : "text-ink"
                 )}
               >

@@ -117,7 +117,7 @@ export function makeFriendLink({ uid, user }) {
 export function readFriendCode(code) {
   try {
     const d = fromHex(code);
-    if (d.v !== 1 || typeof d.u !== "string" || !d.u.includes("~")) return null;
+    if (d.v !== 1 || typeof d.u !== "string" || !(d.u.includes("~") || /^[0-9a-f-]{36}$/.test(d.u))) return null;
     return { uid: d.u.slice(0, 200), name: String(d.n || "Dost").slice(0, 20), character: d.c === "mia" ? "mia" : "leo" };
   } catch {
     return null;
