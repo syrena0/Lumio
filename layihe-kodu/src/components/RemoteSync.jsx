@@ -34,6 +34,7 @@ export function RemoteProvider({ children }) {
   const [social, setSocial] = useState(null); // serverdən gələn xam məlumat
   const [board, setBoard] = useState([]);
   const [tick, setTick] = useState(0); // əməliyyatdan sonra dərhal yenilə
+  const [isAdmin, setIsAdmin] = useState(null); // admin paneli üçün
 
   const onError = useCallback(
     (err) => {
@@ -52,6 +53,12 @@ export function RemoteProvider({ children }) {
       .then((r) => r?.state && adopt(email, r.state, Date.parse(r.state_at)))
       .catch(onError);
   }, [token, email, adopt, onError]);
+
+  // Admin yoxlaması (server qərar verir; sayt yalnız menyunu göstərir)
+  useEffect(() => {
+    if (!token) return setIsAdmin(false);
+    rpc("lumio_is_admin", { p_token: token }).then((r) => setIsAdmin(r === true)).catch(() => setIsAdmin(false));
+  }, [token]);
 
   // 2) Hər dəyişiklikdən sonra serverə yaz (parol izi serverə getmir)
   const current = email ? users[email] : null;
@@ -262,5 +269,5 @@ export function RemoteProvider({ children }) {
   const globalPlayers = useMemo(() => board.map((p) => ({ ...p, name: cleanName(p.name) })), [board]);
   const save = { mode: "server", status: saveStatus, inArtifact: false, loaded: true };
 
-  return <CloudContext.Provider value={{ cloud, globalPlayers, loaded: true, save, social: socialApi }}>{children}</CloudContext.Provider>;
+  return <CloudContext.Provider value={{ cloud, globalPlayers, loaded: true, save, social: socialApi, isAdmin }}>{children}</CloudContext.Provider>;
 }

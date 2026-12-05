@@ -8,17 +8,73 @@ import Avatar from "@/components/Avatar";
 import { Star } from "@/components/Decor";
 import { cn } from "@/lib/utils";
 
-// "Səhifəm" menyudan çıxarıldı: profilə avatar düyməsindən keçilir
-const links = [
-  { to: "/", label: "Ana ekran" },
-  { to: "/dersler", label: "Dərslər" },
-  { to: "/qrammatika", label: "Qrammatika" },
-  { to: "/elifba", label: "Əlifba" },
-  { to: "/oyunlar", label: "Oyunlar" },
-  { to: "/yaris", label: "Yarış" },
-  { to: "/dostlar", label: "Dostlar" },
-  { to: "/soru", label: "Leo AI" },
-];
+import { NAV, isActive, NavIcon } from "@/lib/nav";
+
+// Qrup menyusu: üzərinə gələndə və ya basanda alt bölmələr açılır
+function NavGroup({ g, path }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const active = isActive(g, path);
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => !ref.current?.contains(e.target) && setOpen(false);
+    const esc = (e) => e.key === "Escape" && (e.preventDefault(), setOpen(false));
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+  return (
+    <li ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-haspopup="true"
+        className={cn("relative flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 font-bold transition-colors hover:text-lilac-deep", active ? "text-lilac-deep" : "text-ink")}
+      >
+        {g.label}
+        <svg viewBox="0 0 24 24" className={cn("h-4 w-4 transition-transform", open && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        {active && <span className="absolute inset-x-3 -bottom-0.5 h-1 rounded-full bg-sun" />}
+      </button>
+      {open && (
+        <div className="absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-2">
+          <ul className="animate-pop-in rounded-3xl bg-white p-2 shadow-soft ring-1 ring-lilac/20">
+            {g.items.map((it) => (
+              <li key={it.to}>
+                <Link
+                  to={it.to}
+                  className={cn("flex items-center gap-3 rounded-2xl p-3 transition hover:bg-lilac-soft", path === it.to && "bg-lilac-soft")}
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lilac-soft text-lilac-deep">
+                    <NavIcon name={it.icon} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-bold text-ink">{it.label}</span>
+                    <span className="block text-sm text-ink-soft">{it.text}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </li>
+  );
+}
+
+// Admin üçün menyuda əlavə link
+function AdminLink() {
+  const { isAdmin } = useCloud();
+  if (!isAdmin) return null;
+  return (
+    <Link to="/admin" className="mt-2 flex items-center justify-between rounded-2xl bg-lilac-deep px-3 py-2.5 font-bold text-white">
+      Admin paneli <span>→</span>
+    </Link>
+  );
+}
 
 // Yaddaş vəziyyəti: hesabın harada saxlanıldığını göstərir
 function SaveStatus() {
@@ -81,6 +137,7 @@ function UserMenu() {
             </div>
           </div>
           <SaveStatus />
+          <AdminLink />
           {[
             ["/kabinet", "Mənim səhifəm"],
             ["/qarderob", "Qarderob və geyimlər"],
@@ -202,21 +259,22 @@ export default function Navbar({ path }) {
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6">
         <Logo />
 
-        <ul className="hidden items-center gap-0.5 xl:flex">
-          {links.map((l) => (
-            <li key={l.to}>
-              <Link
-                to={l.to}
-                className={cn(
-                  "relative whitespace-nowrap rounded-full px-2 py-2 text-[0.92rem] font-bold transition-colors hover:text-lilac-deep 2xl:px-4",
-                  path === l.to ? "text-lilac-deep" : "text-ink"
-                )}
-              >
-                {l.label}
-                {path === l.to && <span className="absolute inset-x-2.5 -bottom-0.5 h-1 rounded-full bg-sun" />}
-              </Link>
-            </li>
-          ))}
+        <ul className="hidden items-center gap-1 lg:flex">
+          {NAV.map((n) =>
+            n.items ? (
+              <NavGroup key={n.id} g={n} path={path} />
+            ) : (
+              <li key={n.to}>
+                <Link
+                  to={n.to}
+                  className={cn("relative whitespace-nowrap rounded-full px-3 py-2 font-bold transition-colors hover:text-lilac-deep", path === n.to ? "text-lilac-deep" : "text-ink")}
+                >
+                  {n.label}
+                  {path === n.to && <span className="absolute inset-x-3 -bottom-0.5 h-1 rounded-full bg-sun" />}
+                </Link>
+              </li>
+            )
+          )}
         </ul>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
@@ -225,7 +283,7 @@ export default function Navbar({ path }) {
           <StarCount />
           <UserMenu />
           <button
-            className="rounded-xl p-2 text-lilac-deep hover:bg-lilac-soft xl:hidden"
+            className="rounded-xl p-2 text-lilac-deep hover:bg-lilac-soft lg:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-label="Menyu"
             aria-expanded={open}
@@ -238,16 +296,29 @@ export default function Navbar({ path }) {
       </nav>
 
       {open && (
-        <div className="border-t border-lilac/20 bg-cream px-4 pb-4 xl:hidden">
-          <ul className="flex flex-col gap-1 py-2">
-            {links.map((l) => (
-              <li key={l.to}>
-                <Link to={l.to} onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3 font-bold hover:bg-lilac-soft">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="max-h-[75vh] overflow-y-auto border-t border-lilac/20 bg-cream px-4 pb-4 lg:hidden">
+          {NAV.map((n) =>
+            n.items ? (
+              <div key={n.id} className="mt-3">
+                <p className="px-4 pb-1 text-sm font-extrabold uppercase tracking-wider text-ink-soft">{n.label}</p>
+                <ul className="grid grid-cols-2 gap-1">
+                  {n.items.map((it) => (
+                    <li key={it.to}>
+                      <Link to={it.to} onClick={() => setOpen(false)} className={cn("flex items-center gap-2 rounded-2xl px-3 py-3 font-bold hover:bg-lilac-soft", path === it.to && "bg-lilac-soft text-lilac-deep")}>
+                        <NavIcon name={it.icon} className="h-5 w-5 shrink-0 text-lilac-deep" />
+                        {it.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className={cn("mt-2 flex items-center gap-2 rounded-2xl px-4 py-3 font-bold hover:bg-lilac-soft", path === n.to && "bg-lilac-soft text-lilac-deep")}>
+                <NavIcon name={n.icon} className="h-5 w-5 text-lilac-deep" />
+                {n.label}
+              </Link>
+            )
+          )}
         </div>
       )}
     </header>

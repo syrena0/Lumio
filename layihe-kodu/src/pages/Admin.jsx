@@ -3,11 +3,16 @@ import { addWord, display, useVocabulary } from "@/lib/vocab";
 import { topics } from "@/data/topics";
 import { useToast } from "@/components/toast/ToastProvider";
 import WordCounter from "@/components/WordCounter";
+import UsersAdmin from "@/components/admin/UsersAdmin";
+import PageHeader from "@/components/PageHeader";
+import { useCloud } from "@/components/CloudSync";
+import { REMOTE } from "@/lib/supa";
+import { cn } from "@/lib/utils";
 
 const empty = { de: "", article: "", az: "", emoji: "", say: "", topic: "a1-1", exDe: "", exAz: "" };
 
-// Müəllim paneli (demo): söz bazasına yeni söz əlavə etmək
-export default function Admin() {
+// Söz bazası: müəllim yeni söz əlavə edir
+function WordsAdmin() {
   const toast = useToast();
   const { words } = useVocabulary();
   const [f, setF] = useState(empty);
@@ -27,11 +32,10 @@ export default function Admin() {
   const input = "w-full rounded-2xl border-2 border-lilac/30 bg-cream px-4 py-3 font-semibold outline-none focus:border-lilac-deep focus:bg-white";
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-bold text-lilac-deep sm:text-4xl">Müəllim paneli</h1>
-      <p className="mt-1 text-ink-soft">Söz bazasına yeni söz əlavə edin. Eyni söz ikinci dəfə əlavə olunmur.</p>
+    <div>
+      <p className="text-ink-soft">Söz bazasına yeni söz əlavə edin. Eyni söz ikinci dəfə əlavə olunmur.</p>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_18rem]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_18rem]">
         <form onSubmit={submit} className="grid gap-4 rounded-[2rem] bg-white p-6 shadow-soft sm:grid-cols-2">
           <label className="sm:col-span-1">
             <span className="mb-1 block text-sm font-bold">Alman sözü *</span>
@@ -80,6 +84,36 @@ export default function Admin() {
           <p className="mt-4 text-center text-sm text-ink-soft">Son əlavə: <b>{words.at(-1)?.label ?? "—"}</b></p>
         </aside>
       </div>
+    </div>
+  );
+}
+
+// Admin paneli: qeydiyyatdan keçənlər + söz bazası. Serverdə yalnız admin e-poçtu ilə açılır.
+export default function Admin() {
+  const { isAdmin } = useCloud();
+  const [tab, setTab] = useState("users");
+  if (REMOTE && isAdmin === null) return <section className="mx-auto max-w-6xl px-4 py-16 text-center font-bold text-ink-soft">Yoxlanılır…</section>;
+  if (REMOTE && !isAdmin)
+    return (
+      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+        <PageHeader title="Admin paneli" sub="Bu bölmə yalnız saytın sahibi üçündür." />
+      </section>
+    );
+  const tabs = REMOTE ? [["users", "İstifadəçilər"], ["words", "Söz bazası"]] : [["words", "Söz bazası"]];
+  const cur = REMOTE ? tab : "words";
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <PageHeader de="Admin" title="Admin paneli" sub="Qeydiyyatdan keçən istifadəçilər və söz bazası." />
+      {tabs.length > 1 && (
+        <div className="mt-6 inline-flex rounded-full bg-white p-1.5 shadow-soft">
+          {tabs.map(([id, label]) => (
+            <button key={id} onClick={() => setTab(id)} className={cn("rounded-full px-5 py-2 font-bold transition", cur === id ? "bg-lilac-deep text-white" : "text-ink-soft hover:text-ink")}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="mt-6">{cur === "users" ? <UsersAdmin /> : <WordsAdmin />}</div>
     </section>
   );
 }

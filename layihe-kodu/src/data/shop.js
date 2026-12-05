@@ -5,29 +5,36 @@ export const categories = [
   { id: "face", label: "Eynəklər", emoji: "🕶️" },
   { id: "neck", label: "Boyun", emoji: "🧣" },
   { id: "pet", label: "Dostlar", emoji: "🐱" },
-  { id: "outfit", label: "Paltarlar", emoji: "👕" },
   { id: "bg", label: "Fonlar", emoji: "🌈" },
   { id: "frame", label: "Çərçivələr", emoji: "⭕" },
 ];
 
 export const items = [
-  { id: "head-bow", slot: "head", name: "Çəhrayı bant", emoji: "🎀", price: 15 },
-  { id: "head-flower", slot: "head", name: "Çiçək", emoji: "🌸", price: 15 },
-  { id: "head-cap", slot: "head", name: "Kepka", emoji: "🧢", price: 20 },
-  { id: "head-tophat", slot: "head", name: "Silindr papaq", emoji: "🎩", price: 30 },
-  { id: "head-crown", slot: "head", name: "Tac", emoji: "👑", price: 40 },
-  { id: "head-grad", slot: "head", name: "Məzun papağı", emoji: "🎓", price: 50 },
-
-  { id: "face-glasses", slot: "face", name: "Eynək", emoji: "👓", price: 15 },
-  { id: "face-sun", slot: "face", name: "Gün eynəyi", emoji: "🕶️", price: 25 },
-
-  { id: "neck-scarf", slot: "neck", name: "Şərf", emoji: "🧣", price: 20 },
-  { id: "neck-medal", slot: "neck", name: "Medal", emoji: "🏅", price: 35 },
-
-  { id: "pet-cat", slot: "pet", name: "Pişik dostu", emoji: "🐱", price: 45 },
-  { id: "pet-dog", slot: "pet", name: "Küçük dostu", emoji: "🐶", price: 45 },
-  { id: "pet-parrot", slot: "pet", name: "Tutuquşu", emoji: "🦜", price: 55 },
-  { id: "pet-bunny", slot: "pet", name: "Dovşan", emoji: "🐰", price: 60 },
+  // Aksesuarlar personaja görə ayrılır: Leo üçün oğlan, Mia üçün qız əşyaları (for: ["leo"] / ["mia"])
+  // Leo
+  { id: "head-cap", slot: "head", name: "Kepka", emoji: "🧢", price: 20, for: ["leo"] },
+  { id: "head-cowboy", slot: "head", name: "Kovboy papağı", emoji: "🤠", price: 30, for: ["leo"] },
+  { id: "head-tophat", slot: "head", name: "Silindr papaq", emoji: "🎩", price: 30, for: ["leo"] },
+  { id: "head-grad", slot: "head", name: "Məzun papağı", emoji: "🎓", price: 50, for: ["leo"] },
+  { id: "face-glasses", slot: "face", name: "Eynək", emoji: "👓", price: 15, for: ["leo"] },
+  { id: "face-sun", slot: "face", name: "Gün eynəyi", emoji: "🕶️", price: 25, for: ["leo"] },
+  { id: "neck-tie", slot: "neck", name: "Qalstuk", emoji: "👔", price: 20, for: ["leo"] },
+  { id: "neck-medal", slot: "neck", name: "Medal", emoji: "🏅", price: 35, for: ["leo"] },
+  { id: "pet-dog", slot: "pet", name: "Küçük dostu", emoji: "🐶", price: 45, for: ["leo"] },
+  { id: "pet-dino", slot: "pet", name: "Dinozavr", emoji: "🦖", price: 60, for: ["leo"] },
+  { id: "pet-parrot", slot: "pet", name: "Tutuquşu", emoji: "🦜", price: 55, for: ["leo"] },
+  // Mia
+  { id: "head-bow", slot: "head", name: "Çəhrayı bant", emoji: "🎀", price: 15, for: ["mia"] },
+  { id: "head-flower", slot: "head", name: "Çiçək", emoji: "🌸", price: 15, for: ["mia"] },
+  { id: "head-tulip", slot: "head", name: "Lalə sancağı", emoji: "🌷", price: 20, for: ["mia"] },
+  { id: "head-crown", slot: "head", name: "Tac", emoji: "👑", price: 40, for: ["mia"] },
+  { id: "face-glasses-mia", slot: "face", name: "Dəyirmi eynək", emoji: "👓", price: 15, for: ["mia"] },
+  { id: "face-sun-mia", slot: "face", name: "Gün eynəyi", emoji: "🕶️", price: 25, for: ["mia"] },
+  { id: "neck-pearls", slot: "neck", name: "Muncuq boyunbağı", emoji: "📿", price: 30, for: ["mia"] },
+  { id: "neck-scarf", slot: "neck", name: "Şərf", emoji: "🧣", price: 20, for: ["mia"] },
+  { id: "pet-cat", slot: "pet", name: "Pişik dostu", emoji: "🐱", price: 45, for: ["mia"] },
+  { id: "pet-bunny", slot: "pet", name: "Dovşan", emoji: "🐰", price: 60, for: ["mia"] },
+  { id: "pet-unicorn", slot: "pet", name: "Təkbuynuz", emoji: "🦄", price: 70, for: ["mia"] },
 
   // Paltarlar: Leo/Mianın eyni pozada fərqli geyimli şəkillərini public/characters/ qovluğuna qoyub
   // buraya əlavə edin. Məsələn:

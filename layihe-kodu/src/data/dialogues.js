@@ -1,11 +1,13 @@
 import { lesson1Lines } from "@/data/videoLesson1";
 import { lesson2Lines } from "@/data/videoLesson2";
+import { lesson3Lines } from "@/data/videoLesson3";
 
 // Dərs dialoqları. type: "line" (personaj danışır) | "choice" (uşaq cavab seçir)
 // line: text (danışılan dil), lang ("de" | "az"), tr (tərcümə), audio (səs faylı).
 // {name} → uşağın adı ilə əvəz olunur.
 const L = Object.fromEntries(lesson1Lines.map((l) => [l.id, { type: "line", ...l, seq: Number(l.id) }]));
 const M = Object.fromEntries(lesson2Lines.map((l) => [l.id, { type: "line", ...l, seq: Number(l.id) }]));
+const Z = Object.fromEntries(lesson3Lines.map((l) => [l.id, { type: "line", ...l, seq: Number(l.id) }]));
 
 export const dialogues = {
   "a1-1": {
@@ -91,6 +93,49 @@ export const dialogues = {
         ],
       },
       M["21"], M["22"],
+    ],
+  },
+  "a1-3": {
+    id: "a1-3",
+    title: "Farben und Zahlen",
+    steps: [
+      Z["01"], Z["02"], Z["03"], Z["04"], Z["05"], Z["06"],
+      {
+        seq: 301,
+        type: "choice",
+        word: "drei",
+        prompt: "Leo üç top tapdı. Almanca “üç” necədir?",
+        options: [
+          { de: "zwei", az: "iki", correct: false, hint: "“zwei” ikidir ✌️" },
+          { de: "drei", az: "üç", correct: true },
+          { de: "vier", az: "dörd", correct: false, hint: "“vier” dörddür" },
+        ],
+      },
+      Z["07"], Z["08"], Z["09"], Z["10"], Z["11"], Z["12"],
+      {
+        seq: 302,
+        type: "choice",
+        word: "rot",
+        prompt: "Çiyələklər hansı rəngdədir? Almanca seç:",
+        options: [
+          { de: "rot", az: "qırmızı", correct: true },
+          { de: "blau", az: "mavi", correct: false, hint: "“blau” mavidir 🔵" },
+          { de: "gelb", az: "sarı", correct: false, hint: "“gelb” sarıdır 🟡" },
+        ],
+      },
+      Z["13"], Z["14"], Z["15"], Z["16"],
+      {
+        seq: 303,
+        type: "choice",
+        word: "zehn",
+        prompt: "On rəngarəng konfet. Almanca “on” necədir?",
+        options: [
+          { de: "zehn", az: "on", correct: true },
+          { de: "elf", az: "on bir", correct: false, hint: "“elf” on birdir" },
+          { de: "zwanzig", az: "iyirmi", correct: false, hint: "“zwanzig” iyirmidir" },
+        ],
+      },
+      Z["37"], Z["38"], Z["39"], Z["40"],
     ],
   },
 };

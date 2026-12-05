@@ -80,7 +80,7 @@ export default function Wardrobe() {
       ? part === "watch"
         ? wearItems.filter((i) => i.slot === "watch")
         : wearItems.filter((i) => i.part === part && i.for.includes(who))
-      : items.filter((i) => i.slot === cat);
+      : items.filter((i) => i.slot === cat && (!i.for || i.for.includes(who)));
   const tabs =
     section === "wear"
       ? [...parts.map((w) => ({ id: w.part, label: w.label })), { id: "watch", label: "Saat" }]
