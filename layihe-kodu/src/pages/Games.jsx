@@ -10,6 +10,7 @@ import Memory from "@/components/arena/Memory";
 import MatchBoard from "@/components/games/MatchBoard";
 import { Star } from "@/components/Decor";
 import { cn } from "@/lib/utils";
+import { useCelebrate } from "@/components/Celebration";
 import PageHeader from "@/components/PageHeader";
 
 const ROUNDS = 8;
@@ -38,21 +39,49 @@ function GameTop({ onExit, score, i, total }) {
   );
 }
 
+// Oyun sonu: "Təbriklər! Sən N ulduz qazandın!" + konfeti
 function GameResult({ stars, line, onAgain, onExit }) {
-  const { user } = useStore();
-  const who = user.profile.character;
-  const great = stars >= 6;
+  const celebrate = useCelebrate();
+  const [shown, setShown] = useState(0); // ulduz sayğacı 0-dan yuxarı sayır
+  useEffect(() => {
+    if (stars > 0) celebrate();
+    if (stars <= 0) return;
+    let n = 0;
+    const id = setInterval(() => {
+      n += 1;
+      setShown(n);
+      if (n >= stars) clearInterval(id);
+    }, Math.max(40, Math.min(120, 1200 / stars)));
+    return () => clearInterval(id);
+  }, [stars, celebrate]);
+  const title = stars > 0 ? "Təbriklər!" : "Yaxşı cəhd!";
   return (
-    <div className="mx-auto max-w-xl animate-pop-in rounded-[2rem] bg-white p-8 text-center shadow-soft">
-      <img src={`characters/${who}-${great ? "happy" : stars >= 3 ? "surprised" : "sad"}.jpg`} alt="" className="mx-auto h-32 w-32 rounded-full object-cover ring-8 ring-lilac-soft" />
-      <h2 className="mt-4 text-3xl font-extrabold">{great ? "Əla! Sən lap dilçisən!" : stars >= 3 ? "Yaxşı oynadın!" : "Bir də cəhd edək!"}</h2>
-      {line && <p className="mt-2 text-lg text-ink-soft">{line}</p>}
-      <p className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-full bg-sun-soft px-5 py-2 font-display text-xl font-extrabold text-sun-deep">
-        +{stars} <Star className="w-6" /> qazandın
+    <div className="relative mx-auto max-w-xl animate-pop-in overflow-hidden rounded-[2rem] bg-white p-8 text-center shadow-soft sm:p-10">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-sun-soft to-transparent" />
+      <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-sun to-sun-deep shadow-[0_10px_30px_-8px_rgb(168_107_0_/_0.6)]">
+        <svg viewBox="0 0 24 24" className="w-16 animate-twinkle drop-shadow" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" fill="#fff" /></svg>
+      </div>
+      <h2 className="relative mt-5 text-4xl font-extrabold text-lilac-deep sm:text-5xl">{title}</h2>
+      <p className="relative mt-3 font-display text-2xl font-bold text-ink">
+        {stars > 0 ? (
+          <>
+            Sən <span className="tabular-nums text-sun-deep">{shown}</span> ulduz qazandın!
+          </>
+        ) : (
+          "Bu dəfə ulduz olmadı. Bir də oynayaq!"
+        )}
       </p>
-      <div className="mt-7 flex flex-wrap justify-center gap-3">
-        <button onClick={onAgain} className="rounded-full bg-lilac-deep px-6 py-3 font-display font-extrabold text-white shadow-pop">Yenidən oyna</button>
-        <button onClick={onExit} className="rounded-full px-6 py-3 font-bold text-ink-soft hover:bg-lilac-soft">Oyunlara qayıt</button>
+      {line && <p className="relative mt-2 text-ink-soft">{line}</p>}
+      {stars > 0 && (
+        <div className="relative mt-4 flex flex-wrap justify-center gap-1" aria-hidden="true">
+          {Array.from({ length: Math.min(stars, 15) }, (_, k) => (
+            <Star key={k} className={cn("w-6 transition-all duration-300", k < shown ? "scale-100 opacity-100" : "scale-50 opacity-0")} />
+          ))}
+        </div>
+      )}
+      <div className="relative mt-8 flex flex-wrap justify-center gap-3">
+        <button onClick={onAgain} className="rounded-full bg-lilac-deep px-7 py-3.5 font-display text-lg font-extrabold text-white shadow-pop transition hover:-translate-y-0.5">Yenidən oyna</button>
+        <button onClick={onExit} className="rounded-full px-6 py-3.5 font-bold text-ink-soft hover:bg-lilac-soft">Oyunlara qayıt</button>
       </div>
     </div>
   );

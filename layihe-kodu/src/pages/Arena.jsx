@@ -9,6 +9,7 @@ import Pairs from "@/components/arena/Pairs";
 import Speak from "@/components/arena/Speak";
 import { Star } from "@/components/Decor";
 import { cn } from "@/lib/utils";
+import { useCelebrate } from "@/components/Celebration";
 import { LeaderboardCard } from "@/components/ui/leaderboard-card";
 
 const modeTone = { sprint: "from-sun-soft to-sun", memory: "from-rose-soft to-rose", pairs: "from-sky-soft to-sky", speak: "from-mint-soft to-mint" };
@@ -65,9 +66,13 @@ function ShareBox({ mode, seed, score, reply }) {
 /* ── Nəticə ekranı ── */
 function Result({ r, onAgain, onHub }) {
   const { user } = useStore();
+  const celebrate = useCelebrate();
   const ch = r.challenge;
   const won = ch && r.score > ch.score;
   const tie = ch && r.score === ch.score;
+  useEffect(() => {
+    if (r.earned > 0 && (!ch || won || tie)) celebrate();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="mx-auto max-w-2xl animate-pop-in rounded-[2rem] bg-white p-7 text-center shadow-soft sm:p-10">
       {ch ? (
@@ -90,10 +95,10 @@ function Result({ r, onAgain, onHub }) {
         </>
       ) : (
         <>
-          <p className="text-5xl">{MODES[r.mode].emoji}</p>
-          <h2 className="mt-2 text-3xl font-bold">Əla oynadın!</h2>
-          <p className="mt-3 font-display text-6xl font-bold text-lilac-deep">{r.score}</p>
-          <p className="font-bold text-ink-soft">xal</p>
+          <h2 className="text-4xl font-extrabold text-lilac-deep sm:text-5xl">Təbriklər!</h2>
+          <p className="mt-3 font-display text-2xl font-bold">Sən {r.earned} ulduz qazandın!</p>
+          <p className="mt-4 font-display text-5xl font-bold text-lilac-deep">{r.score}</p>
+          <p className="font-bold text-ink-soft">xal · {MODES[r.mode].title}</p>
         </>
       )}
       {r.detail && <p className="mt-3 text-sm font-semibold text-ink-soft">{r.detail}</p>}
