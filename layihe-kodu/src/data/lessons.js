@@ -4,7 +4,7 @@
 export const lessons = [
   { id: "l1", topic: "Salamlaşma", tag: "rose", topicId: "a1-1", title: "Leo və Mia tanış olur", status: "ready", thumb: "images/lesson-1.jpg", video: "videos/lesson-1.mp4", youtube: "UiijRdhfQgQ", lines: "lesson1" },
   { id: "l2", topic: "Səhər və ailə", topicId: "a1-morgen", tag: "sun", title: "Guten Morgen, Kinder!", status: "ready", thumb: "images/lesson-2.jpg", video: "videos/lesson-2.mp4", youtube: "xwAc0urPwc4", lines: "lesson2" },
-  { id: "l3", topic: "Rəqəmlər və rənglər", topicId: "a1-3", tag: "lilac", title: "Farben und Zahlen", status: "ready", thumb: "images/lesson-3.jpg", video: "videos/lesson-3.mp4", youtube: "baQ0CxAG-HM", lines: "lesson3" },
+  { id: "l3", topic: "Rəqəmlər və rənglər", topicId: "a1-3", tag: "lilac", title: "Farben und Zahlen", status: "ready", thumb: "images/lesson-3.jpg", video: "videos/lesson-3.mp4", youtube: "7AFbFXZUBH4", lines: "lesson3" },
   { id: "l4", topic: "Mən kiməm?", tag: "sky", title: "Wie heißt du?", status: "locked", emoji: "🙋" },
   { id: "l5", topic: "Ailəm", tag: "mint", title: "Das ist meine Familie", status: "locked", emoji: "👨‍👩‍👧" },
 ];

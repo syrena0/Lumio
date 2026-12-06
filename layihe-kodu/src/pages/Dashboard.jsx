@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useStore, todayKey, streakOf, reviewWords, wordCategory } from "@/lib/store";
+import { useStore, todayKey, streakOf, reviewWords, wordCategory, learnedTotal } from "@/lib/store";
 import { words as allWords } from "@/data/words";
 import { speak } from "@/lib/speech";
 import Avatar from "@/components/Avatar";
@@ -46,7 +46,7 @@ export default function Dashboard() {
   const leftMin = Math.max(0, goal.minutes - today.min);
   const goalDone = leftWords === 0;
   const streak = streakOf(user.days);
-  const totalLearned = Object.values(user.words ?? {}).filter((s) => wordCategory(s) === "learned").length;
+  const totalLearned = learnedTotal(user);
   const review = reviewWords(user.words);
   // Bu gün öyrənilməli yeni sözlər: hələ heç düzgün cavablanmamış sözlərdən hədəf qədər
   const newToLearn = allWords

@@ -87,6 +87,15 @@ export function wordCategory(s) {
   return events.sort((a, b) => b[0] - a[0])[0][1];
 }
 
+// İndiyədək öyrənilmiş bütün sözlər (bugünkülər də daxil). Sonradan səhv edilib təkrara düşən söz də sayılır.
+export function learnedTotal(user) {
+  const set = new Set(Object.values(user?.days ?? {}).flatMap((d) => d?.learned ?? []));
+  for (const [de, s] of Object.entries(user?.words ?? {})) {
+    if (s && (s.c > 0 || s.status === "learned" || wordCategory(s) === "learned")) set.add(de);
+  }
+  return set.size;
+}
+
 // Təkrar edilməli sözlər
 export function reviewWords(words = {}) {
   return Object.entries(words)

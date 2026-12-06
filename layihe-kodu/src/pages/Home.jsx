@@ -43,21 +43,24 @@ function Heading({ children, action, sub }) {
 function Today({ step, onGo }) {
   const m = motivationOfDay();
   return (
-    <section className="mx-auto max-w-5xl px-4 pt-6 sm:px-6">
+    <section className="mx-auto max-w-5xl px-4 pt-4 sm:px-6 sm:pt-6">
       <div className="grid overflow-hidden rounded-[2rem] bg-white/95 shadow-soft ring-2 ring-sun/50 md:grid-cols-[1.3fr_1fr]">
-        <div className="relative bg-gradient-to-br from-sun-soft to-white p-6 text-center sm:p-7">
-          <Sparkle className="absolute left-5 top-5 w-5 text-sun animate-twinkle" />
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sun-deep">Günün sözü</p>
-          <button onClick={() => speak(m.de)} className="mt-2 font-display text-2xl font-extrabold text-sky-deep hover:underline sm:text-3xl" title="Dinlə">
-            {m.de}
-          </button>
-          <p className="mt-1 text-lg font-bold text-rose-deep">{m.az}</p>
+        <div className="relative flex items-center gap-3 bg-gradient-to-br from-sun-soft to-white px-5 py-4 text-left md:block md:p-7 md:text-center">
+          <Sparkle className="absolute right-4 top-4 w-5 text-sun animate-twinkle md:left-5 md:right-auto md:top-5" />
+          <button onClick={() => speak(m.de)} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-xl shadow-soft md:hidden" aria-label="Dinlə">🔊</button>
+          <div className="min-w-0">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-sun-deep md:text-xs">Günün sözü</p>
+            <button onClick={() => speak(m.de)} className="mt-0.5 block font-display text-xl font-extrabold leading-tight text-sky-deep hover:underline md:mx-auto md:mt-2 md:text-3xl" title="Dinlə">
+              {m.de}
+            </button>
+            <p className="text-sm font-bold leading-snug text-rose-deep md:mt-1 md:text-lg">{m.az}</p>
+          </div>
         </div>
-        <button onClick={onGo} className="flex items-center gap-4 p-6 text-left transition hover:bg-lilac-soft/50 sm:p-7">
-          <GuideStar className="h-14 w-14 shrink-0" />
+        <button onClick={onGo} className="flex items-center gap-3 px-5 py-4 text-left transition hover:bg-lilac-soft/50 md:gap-4 md:p-7">
+          <GuideStar className="h-11 w-11 shrink-0 md:h-14 md:w-14" />
           <span className="min-w-0">
-            <span className="block text-xs font-extrabold uppercase tracking-[0.2em] text-ink-soft">Bu günkü addımın</span>
-            <span className="mt-1 block font-display text-2xl font-bold text-lilac-deep">{step.label} →</span>
+            <span className="block text-[11px] font-extrabold uppercase tracking-[0.2em] text-ink-soft md:text-xs">Bu günkü addımın</span>
+            <span className="mt-0.5 block font-display text-xl font-bold text-lilac-deep md:mt-1 md:text-2xl">{step.label} →</span>
             <span className="block text-sm font-semibold text-ink-soft">{step.why}</span>
           </span>
         </button>

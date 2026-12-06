@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Confetti from "@/components/ui/motion-confetti";
-import { useStore, todayKey, streakOf, wordCategory } from "@/lib/store";
+import { useStore, todayKey, streakOf, learnedTotal } from "@/lib/store";
 import { useToast } from "@/components/toast/ToastProvider";
 import { navigate } from "@/lib/router";
 
@@ -35,7 +35,7 @@ export function AchievementWatcher() {
   const goal = user?.profile?.goal;
   const today = user?.days?.[todayKey()];
   const learnedToday = today?.learned?.length ?? 0;
-  const totalLearned = Object.values(user?.words ?? {}).filter((s) => wordCategory(s) === "learned").length;
+  const totalLearned = learnedTotal(user);
   const streak = streakOf(user?.days);
   const wins = Object.values(user?.friends ?? {}).reduce((n, f) => n + (f.wins ?? 0), 0);
 
