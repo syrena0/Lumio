@@ -1,17 +1,20 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { useCloud } from "@/components/CloudSync";
 import Particles from "@/components/bg/Particles";
 import { prefersReducedMotion } from "@/components/bg/Backdrop";
 import { cn } from "@/lib/utils";
+import { lessons } from "@/data/lessons";
 
 /*
   Giriş: "Almaniyaya gedən yol". Drezden şəkli (yazısız), üstündə hərəkət:
   qızıl lent boyunca axan işıq, uçan quşlar, sudakı parıltılar, sürüşən buludlar.
-  Kompüterdə şəkil formanın yanında, telefonda yuxarıda.
+  Kompüterdə şəkil formanın yanında, telefonda yuxarıda (kəsilmiş, qısa). Leo və Mia kartın üstündə durur.
+  "Pulsuz dərsə bax": hesab açmadan 1-ci dərsin videosu.
   Bütün koordinatlar şəklin öz ölçüsündədir (736 × 1104).
 */
 
+const demo = lessons[0];
 const W = 736;
 const H = 1104;
 const PAPER = "#ebe2d9";
@@ -49,7 +52,7 @@ function Field({ label, type = "text", value, onChange, placeholder, autoComplet
 function Scene({ moving }) {
   return (
     <div className="relative w-full" style={{ aspectRatio: `${W} / ${H}`, background: PAPER }}>
-      <img src="images/login-road.webp" alt="Drezden şəhəri qızıl lentin içində: Almaniyaya gedən yol" className="absolute inset-0 h-full w-full object-cover" draggable="false" />
+      <img src="images/login-road.webp" alt="Drezden şəhəri qızıl lentin içində: Almaniyaya gedən yol" className="login-fade absolute inset-0 h-full w-full object-cover" draggable="false" />
       <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
           <linearGradient id="flow" x1="0" x2="1">
@@ -103,8 +106,8 @@ function Scene({ moving }) {
             </g>
           ))}
 
-        {/* LUMIO və şüar: şəklin aşağı sol boş hissəsində */}
-        <g>
+        {/* LUMIO və şüar: şəklin aşağı sol boş hissəsində (telefonda ayrıca başlıq var) */}
+        <g className="hidden lg:inline">
           <text x="60" y="880" className="font-display" fontSize="124" fontWeight="900" letterSpacing="6" fill="#8a5a12" opacity=".12" transform="translate(4 6)">LUMIO</text>
           <text x="60" y="880" className="font-display" fontSize="124" fontWeight="900" letterSpacing="6" fill="url(#lumioGold)">LUMIO</text>
           <text x="66" y="938" className="font-display" fontSize="38" fontWeight="800" fill="#4a3518">Almaniyaya gedən yol</text>
@@ -127,6 +130,35 @@ function Scene({ moving }) {
   );
 }
 
+// Hesab açmadan baxmaq üçün 1-ci dərs
+function DemoLesson({ onClose, onRegister }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => e.target === ref.current && ref.current.close()}
+      aria-labelledby="demo-title"
+      className="m-auto w-[min(56rem,calc(100vw-1.5rem))] rounded-[2rem] bg-white p-0 text-ink shadow-soft backdrop:bg-ink/60"
+    >
+      <div className="p-4 sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="demo-title" className="text-xl font-bold sm:text-2xl">1-ci dərs: Leo və Mia tanış olur</h2>
+          <button type="button" onClick={() => ref.current.close()} aria-label="Bağla" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#f3e8d6] text-lg font-bold text-[#8a5a12]">✕</button>
+        </div>
+        <video src={demo.video} poster={demo.thumb} controls autoPlay playsInline className="mt-4 aspect-video w-full rounded-2xl bg-ink" />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-ink-soft">Bəyəndiniz? Oyunlar və söz kartları qeydiyyatdan sonra açılır.</p>
+          <button type="button" onClick={onRegister} className="rounded-full bg-[#8a5a12] px-6 py-3 font-display font-semibold text-white">Qeydiyyatdan keç</button>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 export default function Auth() {
   const { login, register } = useStore();
   const { loaded, save } = useCloud();
@@ -137,6 +169,7 @@ export default function Auth() {
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(false);
   const moving = !prefersReducedMotion();
 
   const isReg = mode === "register";
@@ -167,17 +200,28 @@ export default function Auth() {
 
   return (
     <div className="min-h-screen lg:flex" style={{ background: PAPER, ...GOLD }}>
-      {/* Şəkil: telefonda yuxarıda, kompüterdə solda (ekran hündürlüyünə görə) */}
-      <div className="mx-auto w-full max-w-md lg:mx-0 lg:h-screen lg:w-auto lg:max-w-none lg:shrink-0" style={{ aspectRatio: `${W} / ${H}` }}>
+      {/* Şəkil: telefonda yuxarıda yalnız şəhər hissəsi, kompüterdə solda tam (ekran hündürlüyünə görə) */}
+      <div className="login-scene relative mx-auto w-full max-w-md overflow-hidden lg:mx-0 lg:h-screen lg:w-auto lg:max-w-none lg:shrink-0">
         <Scene moving={moving} />
       </div>
 
       {/* Forma */}
-      <div className="relative flex flex-1 items-center justify-center overflow-hidden px-4 pb-12 pt-2 sm:px-10 lg:py-10">
+      <div className="relative flex flex-1 items-center justify-center overflow-hidden px-4 pb-12 sm:px-10 lg:py-10">
         {moving && <Particles fx={["gold"]} density={0.8} className="absolute inset-0 h-full w-full" />}
-        <div className="relative w-full max-w-md animate-pop-in rounded-[2rem] bg-white/70 p-6 shadow-[0_20px_60px_-20px_rgba(138,90,18,.35)] ring-1 ring-[#e6c189] backdrop-blur-md sm:p-8">
-          <p className="text-sm font-extrabold uppercase tracking-[0.25em] text-[#a8771f]">LUMIO</p>
-          <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{isReg ? "Yola çıxaq!" : "Xoş gəldin!"}</h1>
+        <div className="relative w-full max-w-md">
+          {/* Başlıq + Leo və Mia: kartın üstündə dururlar */}
+          <div className="flex items-end justify-between gap-2 pl-2 pr-3">
+            <div className="pb-5">
+              <p className="font-display text-4xl font-black tracking-wide text-[#8a5a12] lg:hidden">LUMIO</p>
+              <p className="mt-1 max-w-[13rem] font-display text-lg font-extrabold leading-snug text-[#4a3518] sm:max-w-[15rem] sm:text-xl">Uşaqlar üçün alman dili: Leo və Mia ilə</p>
+            </div>
+            <div className="flex shrink-0 items-end">
+              <img src="characters/leo-front.webp" alt="Leo" width="207" height="541" className="h-36 w-auto sm:h-40" draggable="false" />
+              <img src="characters/mia-front.webp" alt="Mia" width="213" height="558" className="-ml-1 h-36 w-auto sm:h-40" draggable="false" />
+            </div>
+          </div>
+        <div className="relative animate-pop-in rounded-[2rem] bg-white/70 p-6 shadow-[0_20px_60px_-20px_rgba(138,90,18,.35)] ring-1 ring-[#e6c189] backdrop-blur-md sm:p-8">
+          <h1 className="text-3xl font-bold sm:text-4xl">{isReg ? "Yola çıxaq!" : "Xoş gəldin!"}</h1>
           <p className="mt-2 text-ink-soft">
             {isReg ? "Valideynin e-poçtu ilə hesab yaradın. Sonra uşaq öz personajını seçəcək." : "Valideynin e-poçtu və parolu ilə daxil olun."}
           </p>
@@ -210,6 +254,14 @@ export default function Auth() {
             </button>
           </form>
 
+          <button
+            type="button"
+            onClick={() => setDemoOpen(true)}
+            className="mt-4 w-full rounded-full border-2 border-[#e6c189] bg-white py-3 font-display text-lg font-semibold text-[#8a5a12] transition hover:bg-[#f9f2e7]"
+          >
+            ▶ Pulsuz dərsə bax
+          </button>
+
           <p className="mt-5 text-center text-sm text-ink-soft">
             {isReg ? "Hesabınız var? " : "Hesabınız yoxdur? "}
             <button onClick={() => setMode(isReg ? "login" : "register")} className="font-bold text-[#8a5a12] hover:underline">
@@ -219,10 +271,13 @@ export default function Auth() {
 
           <p className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-ink-soft">
             <span className={cn("h-2 w-2 rounded-full", save.mode === "cloud" || save.mode === "server" ? "bg-mint-deep" : save.mode === "local" ? "bg-sky-deep" : "bg-rose-deep")} />
-            {save.mode === "server" ? "Hesab serverdə saxlanılır — istənilən cihazdan daxil ola bilərsiniz" : save.mode === "cloud" ? "Hesab buludda saxlanılır — istənilən cihazdan daxil ola bilərsiniz" : save.mode === "local" ? "Hesab bu cihazda saxlanılır" : "Diqqət: bu baxışda yaddaş yoxdur. claude.ai-da hesabınıza daxil olun"}
+            {save.mode === "server" ? "İstənilən cihazdan daxil ola bilərsiniz" : save.mode === "cloud" ? "İstənilən cihazdan daxil ola bilərsiniz" : save.mode === "local" ? "Hesab bu cihazda saxlanılır" : "Diqqət: bu baxışda yaddaş yoxdur. claude.ai-da hesabınıza daxil olun"}
           </p>
         </div>
+        </div>
       </div>
+
+      {demoOpen && <DemoLesson onClose={() => setDemoOpen(false)} onRegister={() => (setDemoOpen(false), setMode("register"), setError(""))} />}
     </div>
   );
 }
