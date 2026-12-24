@@ -141,3 +141,13 @@
 /* Hərəkət söndürüləndə */
 .no-motion *, .no-motion *::before, .no-motion *::after { animation: none !important; transition: none !important; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Giriş şəkli: telefonda yalnız şəhər görünür, kənarları fona yumşaq keçir */
+.login-scene { aspect-ratio: 736 / 560; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.login-fade { -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); }
+@media (width >= 64rem) {
+  .login-scene { aspect-ratio: 736 / 1104; -webkit-mask-image: none; mask-image: none; }
+}
+@media (width < 64rem) {
+  .login-scene > div { margin-top: -5%; }
+}
